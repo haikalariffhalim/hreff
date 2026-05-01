@@ -22,7 +22,7 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 dotenv.config();
 
-const PORT = 3001;
+const PORT = 5173;
 const HOST = "127.0.0.1"; // Localhost only for security
 
 // Optional token for authentication (set in .env.local)
