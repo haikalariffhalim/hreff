@@ -801,7 +801,7 @@ export const siteConfig: SiteConfig = {
 
   // Hosting mode configuration
   hosting: {
-    mode: "netlify",
+    mode: "convex-self-hosted",
   },
 
   compat: {
