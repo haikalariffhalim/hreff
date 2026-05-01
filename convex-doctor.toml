@@ -17,7 +17,7 @@
 #   missing-auth-check       OFF  demo.ts mutations are intentionally unauthenticated for anonymous dashboard demo mode
 
 [rules]
-"correctness/generated-code-modified" = "off"
+"correctness/generated-code-modified" = "on"
 "schema/optional-field-no-default-handling" = "off"
 "correctness/missing-unique" = "off"
 "schema/deep-nesting" = "off"
