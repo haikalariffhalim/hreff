@@ -8,9 +8,9 @@
 
 An open-source publishing framework built for AI agents and developers to ship websites, docs, or blogs. Write markdown, sync from the terminal. Your content is instantly available to browsers, LLMs, and AI agents. Built on Convex.
 
-Write markdown locally, run `npm run sync` (dev) or `npm run sync:prod` (production), and content appears instantly across all connected browsers. Built with React, Convex, and Vite. Optimized for AEO, GEO, and LLM discovery.
+Write markdown locally, run `bunrun sync` (dev) or `bunrun sync:prod` (production), and content appears instantly across all connected browsers. Built with React, Convex, and Vite. Optimized for AEO, GEO, and LLM discovery.
 
-**How publishing works:** Write posts in markdown, run `npm run sync` for development or `npm run sync:prod` for production, and they appear on your live site immediately. No rebuild or redeploy needed. Convex handles real-time data sync, so all connected browsers update automatically.
+**How publishing works:** Write posts in markdown, run `bunrun sync` for development or `bunrun sync:prod` for production, and they appear on your live site immediately. No rebuild or redeploy needed. Convex handles real-time data sync, so all connected browsers update automatically.
 
 **Sync commands:**
 
@@ -18,26 +18,26 @@ Sync command scripts are located in `scripts/` (sync-posts.ts, sync-discovery-fi
 
 **Development:**
 
-- `npm run sync` - Sync markdown content
-- `npm run sync:discovery` - Update AGENTS.md, CLAUDE.md, llms.txt (includes wiki pages, copies AGENTS.md to public/)
-- `npm run sync:wiki` - Sync wiki from content/blog and content/pages
-- `npm run sync:all` - Sync content + wiki + discovery files together
+- `bunrun sync` - Sync markdown content
+- `bunrun sync:discovery` - Update AGENTS.md, CLAUDE.md, llms.txt (includes wiki pages, copies AGENTS.md to public/)
+- `bunrun sync:wiki` - Sync wiki from content/blog and content/pages
+- `bunrun sync:all` - Sync content + wiki + discovery files together
 
 **Production:**
 
-- `npm run sync:prod` - Sync markdown content
-- `npm run sync:discovery:prod` - Update discovery files
-- `npm run sync:wiki:prod` - Sync wiki to production
-- `npm run sync:all:prod` - Sync content + wiki + discovery files together
+- `bunrun sync:prod` - Sync markdown content
+- `bunrun sync:discovery:prod` - Update discovery files
+- `bunrun sync:wiki:prod` - Sync wiki to production
+- `bunrun sync:all:prod` - Sync content + wiki + discovery files together
 
 **Knowledge base sync:**
 
-- `npm run sync:wiki -- --kb=<id>` - Sync wiki into a specific knowledge base
+- `bunrun sync:wiki -- --kb=<id>` - Sync wiki into a specific knowledge base
 
 **Export dashboard content:**
 
-- `npm run export:db` - Export dashboard posts/pages to content folders (development)
-- `npm run export:db:prod` - Export dashboard posts/pages (production)
+- `bunrun export:db` - Export dashboard posts/pages to content folders (development)
+- `bunrun export:db:prod` - Export dashboard posts/pages (production)
 
 **How versioning works:** Markdown files live in `content/blog/` and `content/pages/`. These are regular files in your git repo. Commit changes, review diffs, roll back like any codebase. The sync command pushes content to Convex.
 
@@ -45,22 +45,22 @@ Sync command scripts are located in `scripts/` (sync-posts.ts, sync-discovery-fi
 # Edit, commit, sync
 git add content/blog/my-post.md
 git commit -m "Update post"
-npm run sync        # dev
-npm run sync:prod   # production
+bunrun sync        # dev
+bunrun sync:prod   # production
 ```
 
 ## Documentation
 
-Full documentation is available at **[markdown.fast/docs](https://www.markdown.fast/docs)**
+Full documentation is available at **[markdown.fast/docs](https://hreff.dev/docs)**
 
 ### Guides
 
-- [Setup Guide](https://www.markdown.fast/setup-guide) - Complete fork and deployment guide
-- [Fork Configuration Guide](https://www.markdown.fast/fork-configuration-guide) - Automated or manual fork setup
-- [Dashboard Guide](https://www.markdown.fast/how-to-use-the-markdown-sync-dashboard) - Content management and site configuration
-- [MCP Server](https://www.markdown.fast/how-to-use-mcp-server) - AI tool integration for Cursor and Claude Desktop
-- [AgentMail Setup](https://www.markdown.fast/blog/how-to-use-agentmail) - Newsletter and contact form integration
-- [WorkOS Setup](https://www.markdown.fast/how-to-setup-workos) - Legacy authentication mode (use `auth.mode: "workos"` in siteConfig)
+- [Setup Guide](https://hreff.dev/setup-guide) - Complete fork and deployment guide
+- [Fork Configuration Guide](https://hreff.dev/fork-configuration-guide) - Automated or manual fork setup
+- [Dashboard Guide](https://hreff.dev/how-to-use-the-markdown-sync-dashboard) - Content management and site configuration
+- [MCP Server](https://hreff.dev/how-to-use-mcp-server) - AI tool integration for Cursor and Claude Desktop
+- [AgentMail Setup](https://hreff.dev/blog/how-to-use-agentmail) - Newsletter and contact form integration
+- [WorkOS Setup](https://hreff.dev/how-to-setup-workos) - Legacy authentication mode (use `auth.mode: "workos"` in siteConfig)
 
 ### AI Development Tools
 
@@ -76,7 +76,7 @@ The project includes documentation optimized for AI coding assistants:
   - `robel-auth/SKILL.md` - `@robelest/convex-auth` integration patterns
   - `convex-self-hosting/SKILL.md` - Convex static self hosting setup
 
-These files are automatically updated during `npm run sync:discovery` with current site statistics.
+These files are automatically updated during `bun run sync:discovery` with current site statistics.
 
 ## Features
 
@@ -96,7 +96,7 @@ These files are automatically updated during `npm run sync:discovery` with curre
 
 **Multiple output formats** - JSON via API endpoints, raw `.md` files, and RSS feeds.
 
-**Real-time team sync** - Multiple developers run `npm run sync` from different machines. All connected browsers update instantly.
+**Real-time team sync** - Multiple developers run `bun run sync` from different machines. All connected browsers update instantly.
 
 **Sync commands** - Sync content, wiki, and discovery files with one command. Update AGENTS.md, CLAUDE.md, and llms.txt automatically.
 
@@ -112,7 +112,7 @@ These files are automatically updated during `npm run sync:discovery` with curre
 
 **Full text search** - Command+K shortcut with result highlighting across posts, pages, and wiki.
 
-See the full feature list on the [About page](https://www.markdown.fast/about).
+See the full feature list on the [About page](https://whreff.dev/about).
 
 ## Fork Configuration
 
@@ -121,7 +121,7 @@ After forking, run the automated configuration:
 ```bash
 cp fork-config.json.example fork-config.json
 # Edit fork-config.json with your site info
-npm run configure
+bun run configure
 ```
 
 The `fork-config.json.example` includes all configurable options:
@@ -133,7 +133,7 @@ The `fork-config.json.example` includes all configurable options:
 - **Creator info**: name, social links, bio
 - **Feature toggles**: newsletter, dashboard, stats page, AI chat, etc.
 
-See the [Fork Configuration Guide](https://www.markdown.fast/fork-configuration-guide) for detailed instructions and [FORK_CONFIG.md](./FORK_CONFIG.md) for the complete reference.
+See the [Fork Configuration Guide](https://hreff.dev/fork-configuration-guide) for detailed instructions and [FORK_CONFIG.md](./FORK_CONFIG.md) for the complete reference.
 
 ## One click setup paths
 
@@ -142,12 +142,12 @@ Use either path to get your own clone + Convex backend quickly:
 1. GitHub template flow:
    - Click [Use this template](https://github.com/waynesutton/markdown-site/generate)
    - Clone your new repo
-   - Run `npm install`, `npx convex dev --once`, `npm run sync`, `npm run deploy`
+   - Run `bun install`, `bunx convex dev --once`, `bun run sync`, `bun run deploy`
 2. CLI flow:
-   - Run `npx create-markdown-sync my-site`
+   - Run `bunx create-markdown-sync my-site`
    - Follow prompts and open your site when setup finishes
 3. Website setup guide:
-   - Follow [markdown.fast/fork-configuration-guide](https://www.markdown.fast/fork-configuration-guide)
+   - Follow [markdown.fast/fork-configuration-guide](https://hreff.dev/fork-configuration-guide)
 
 ## Getting Started
 
@@ -161,13 +161,13 @@ Use either path to get your own clone + Convex backend quickly:
 1. Install dependencies:
 
 ```bash
-npm install
+bun install
 ```
 
 2. Initialize Convex:
 
 ```bash
-npx convex dev
+bunx convex dev
 ```
 
 This will create your Convex project and generate the `.env.local` file.
@@ -175,20 +175,20 @@ This will create your Convex project and generate the `.env.local` file.
 If you are using WSL 2 and browser auth does not open, run:
 
 ```bash
-npx convex login --no-open --login-flow paste
-npx convex dev --once
+bunx convex login --no-open --login-flow 
+bunx convex dev --once
 ```
 
 Then start normal watch mode:
 
 ```bash
-npx convex dev
+bunx convex dev
 ```
 
 3. Start the development server:
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 4. Open http://localhost:5173
@@ -198,10 +198,10 @@ npm run dev
 Verify your environment and deployment:
 
 ```bash
-npm run validate:env       # Check local env readiness
-npm run validate:env:prod  # Check production env
-npm run verify:deploy      # Verify deployed endpoints
-npm run verify:deploy:prod # Verify production endpoints
+bun run validate:env       # Check local env readiness
+bun run validate:env:prod  # Check production env
+bun run verify:deploy      # Verify deployed endpoints
+bun run verify:deploy:prod # Verify production endpoints
 ```
 
 ## Deployment
@@ -209,16 +209,16 @@ npm run verify:deploy:prod # Verify production endpoints
 ### Default deployment (Convex self hosted)
 
 ```bash
-npx @convex-dev/self-hosting setup
-npx convex dev --once
-npm run deploy
+bunx @convex-dev/self-hosting setup
+bunx convex dev --once
+bunrun deploy
 ```
 
-`npm run deploy` runs the full one-shot flow through `@convex-dev/self-hosting` and builds for the target Convex deployment automatically.
+`bun run deploy` runs the full one-shot flow through `@convex-dev/self-hosting` and builds for the target Convex deployment automatically.
 
 ### Custom domain setup
 
-- Set your Convex custom domain to `markdown.fast` in the Convex dashboard.
+- Set your Convex custom domain to `hreff.dev` in the Convex dashboard.
 - Point DNS from Cloudflare to Convex using the records Convex provides.
 - Set `VITE_CONVEX_SITE_URL` (or `VITE_SITE_URL`) for frontend HTTP route overrides.
 - Keep `VITE_CONVEX_URL` for the Convex client URL.
@@ -230,12 +230,12 @@ npm run deploy
 1. Deploy Convex functions to production:
 
 ```bash
-npx convex deploy
+bunx convex deploy
 ```
 
 2. Connect your repository to Netlify
 3. Configure build settings:
-   - Build command: `npm ci --include=dev && npx convex deploy --cmd 'npm run build'`
+   - Build command: `bun ci --include=dev && bunx convex deploy --cmd 'bun run build'`
    - Publish directory: `dist`
 4. Add environment variables in Netlify dashboard:
    - `CONVEX_DEPLOY_KEY` - Generate from [Convex Dashboard](https://dashboard.convex.dev) > Project Settings > Deploy Key
@@ -276,28 +276,28 @@ Dashboard access is server enforced when `dashboard.requireAuth: true`.
 ### Set environment variables
 
 ```bash
-npx convex env set AUTH_GITHUB_ID "your-github-client-id"
-npx convex env set AUTH_GITHUB_SECRET "your-github-client-secret"
-npx convex env set DASHBOARD_ADMIN_BOOTSTRAP_KEY "choose-a-long-random-secret"
+bunx convex env set AUTH_GITHUB_ID "your-github-client-id"
+bunx convex env set AUTH_GITHUB_SECRET "your-github-client-secret"
+bunx convex env set DASHBOARD_ADMIN_BOOTSTRAP_KEY "choose-a-long-random-secret"
 ```
 
 ### Bootstrap your admin
 
 ```bash
-npx convex run authAdmin:bootstrapDashboardAdmin \
+bunx convex run authAdmin:bootstrapDashboardAdmin \
   '{"bootstrapKey":"choose-a-long-random-secret","email":"your-email@example.com"}'
 ```
 
 ### Grant additional admins
 
 ```bash
-npx convex run authAdmin:grantDashboardAdmin '{"email":"colleague@example.com"}'
+bunx convex run authAdmin:grantDashboardAdmin '{"email":"colleague@example.com"}'
 ```
 
 ### Optional strict email gate
 
 ```bash
-npx convex env set DASHBOARD_PRIMARY_ADMIN_EMAIL "your-email@example.com"
+bunx convex env set DASHBOARD_PRIMARY_ADMIN_EMAIL "your-email@example.com"
 ```
 
 See [FORK_CONFIG.md](./FORK_CONFIG.md#setting-up-your-admin-email-required-for-fork-users) for complete admin setup instructions.
@@ -313,12 +313,12 @@ React 18, TypeScript, Vite, Convex (self hosted), `@robelest/convex-auth`, `@con
 - **Knowledge bases** for uploading Obsidian vaults or markdown folders with per-KB API access and visibility controls
 - **Virtual filesystem** at `/vfs/tree` and `/vfs/exec` for unauthenticated shell-like access to all content
 - **Anonymous demo mode** at `/dashboard` with 30-minute auto-cleanup
-- **Wiki sync commands** (`npm run sync:wiki`, `npm run sync:all`) for CLI-driven wiki population
+- **Wiki sync commands** (`bun run sync:wiki`, `bun run sync:all`) for CLI-driven wiki population
 - **Convex self hosting** as default deployment via `@convex-dev/self-hosting`
 - **@robelest/convex-auth** as default authentication with GitHub OAuth
 - **convex-doctor score: 100/100** across security, performance, correctness, schema, and architecture
 
-See the [Changelog](https://www.markdown.fast/changelog) for the full version history.
+See the [Changelog](https://hreff.dev/changelog) for the full version history.
 
 ## Source
 
@@ -326,4 +326,4 @@ Fork this project: [github.com/waynesutton/markdown-site](https://github.com/way
 
 ## License
 
-This project is licensed under the [MIT License](https://github.com/waynesutton/markdown-site/blob/main/LICENSE).
+This project is licensed under the [MIT License](https://github.com/haikalariffhalim/blob/main/LICENSE).
