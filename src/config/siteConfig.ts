@@ -617,8 +617,8 @@ export const siteConfig: SiteConfig = {
   // Note: Content must be pushed to GitHub for AI links to work
   gitHubRepo: {
     owner: "haikalariffhalim", // GitHub username or organization
-    repo: "hreff.dev", // Repository name
-    branch: "main", // Default branch
+    repo: "hreff", // Repository name
+    branch: "hreff", // Default branch
     contentPath: "public/raw", // Path to raw markdown files
   },
 
@@ -712,7 +712,7 @@ export const siteConfig: SiteConfig = {
     socialLinks: [
       {
         platform: "github",
-        url: "https://github.com/haikalariffhalim/markdown-site",
+        url: "https://github.com/haikalariffhalim/hreff",
       },
       { platform: "twitter", url: "https://x.com/haikalariffhalim" },
       {
@@ -796,7 +796,7 @@ export const siteConfig: SiteConfig = {
 
   // Auth mode configuration
   auth: {
-    mode: "convex-auth",
+    mode: "workos",
   },
 
   // Hosting mode configuration
