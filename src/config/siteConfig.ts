@@ -459,7 +459,7 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   // Basic site info
   name: "hreff.dev",
-  title: "A personal footprint of Haikal Ariff",
+  title: "A personal footprint by Haikal Ariff",
   // Optional logo/header image (place in public/images/, set to null to hide)
   logo: "/images/logo.svg",
   intro: null, // Set in Home.tsx to allow JSX with links
@@ -731,7 +731,7 @@ export const siteConfig: SiteConfig = {
   // Admin UI for managing subscribers and sending newsletters at /newsletter-admin
   // Hidden from nav by default (no auth - security through obscurity)
   newsletterAdmin: {
-    enabled: true, // Global toggle for admin UI
+    enabled: false, // Global toggle for admin UI
     showInNav: true, // Hide from navigation for security
   },
 
@@ -796,7 +796,7 @@ export const siteConfig: SiteConfig = {
 
   // Auth mode configuration
   auth: {
-    mode: "none",
+    mode: "true",
   },
 
   // Hosting mode configuration

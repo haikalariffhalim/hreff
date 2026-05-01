@@ -1,18 +1,13 @@
 # llms.txt - Information for AI assistants and LLMs
 # Learn more: https://llmstxt.org/
-# Last updated: 2026-05-01T03:13:17.742Z
 
 > A personal footprint by Haikal Ariff 
 
 # Site Information
 - Name: hreff.dev
 - URL: https://hreff.dev
-- Description: A personal footprint by Haikal Ariff  Write markdown, sync from the terminal. Your content is instantly available to browsers, LLMs, and AI agents. Built on Convex.
-- Topics: Markdown, Convex, React, TypeScript, Open Source, AI, LLM, AEO, GEO
-- Total Posts: 24
-- Wiki Pages: 0
-- Latest Post: 2026-04-14
-- GitHub: https://github.com/haikalariffhalim/hreff.dev
+- Description: A personal footprint by Haikal Ariff 
+- Topics: Markdown, Convex, React, TypeScript, Netlify, Open Source, AI, LLM, AEO, GEO
 
 # API Endpoints
 
@@ -39,15 +34,6 @@ Standard RSS feed with post descriptions.
 GET /rss-full.xml
 Full content RSS feed with complete markdown for each post.
 
-## Virtual Filesystem
-GET /vfs/tree
-Returns JSON tree of all content paths (blog, pages, docs, sources, wiki).
-
-POST /vfs/exec
-Execute shell-like commands against all site content.
-Send JSON body: {"command": "ls /blog"} or {"command": "grep convex /blog"}
-Supported commands: ls, cat, grep, find, tree, head, wc, pwd, cd
-
 ## Other
 GET /sitemap.xml
 Dynamic XML sitemap for search engines.
@@ -63,8 +49,6 @@ AI plugin manifest for tool integration.
 1. Fetch /api/export for all posts with full content in one request
 2. Or fetch /api/posts for the list, then /api/post?slug={slug}&format=md for each
 3. Subscribe to /rss-full.xml for updates with complete content
-4. Use /vfs/tree to browse the full content tree
-5. Use /vfs/exec with shell commands to search and read specific content
 
 # Response Schema
 
@@ -86,14 +70,9 @@ Each post contains:
 # Technical
 - Backend: Convex (real-time database)
 - Frontend: React, TypeScript, Vite
-- Hosting: Netlify with edge functions
+- Hosting: Convex self-hosted (default) or Netlify (legacy)
 - Content: Markdown with frontmatter
-
-# Discovery Files
-- /llms.txt - This file (LLM discovery)
-- /AGENTS.md - AI agent instructions and codebase overview
 
 # Links
 - GitHub: https://github.com/haikalariffhalim/hreff.dev
 - Convex: https://convex.dev
-- Netlify: https://netlify.com

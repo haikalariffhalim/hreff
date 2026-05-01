@@ -17,7 +17,7 @@
     "sync:discovery:prod": "SYNC_ENV=production bun run scripts/sync-discovery-files.ts",
     "sync:wiki": "bun run scripts/sync-wiki.ts",
     "sync:wiki:prod": "SYNC_ENV=production bun run scripts/sync-wiki.ts",
-    "sync:all": "bun-task sync ::: all",
+    "sync:all": "bun-task sync:wiki ::: sync:discovery ::: sync",
     "sync:all:prod": "bun-task sync all :::prod",
     "export:db": "bun run scripts/export-db-posts.ts",
     "export:db:prod": "SYNC_ENV=production bun run scripts/export-db-posts.ts",
