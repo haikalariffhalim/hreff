@@ -58,8 +58,9 @@ export function extractHeadings(content: string): Heading[] {
 
   const headingRegex = /^(#{1,6})\s+(.+)$/gm;
   const headings: Heading[] = [];
+  // biome-ignore lint/suspicious/noImplicitAnyLet: ok
   let match;
-
+  // biome-ignore lint/suspicious/noAssignInExpressions: ok
   while ((match = headingRegex.exec(cleanContent)) !== null) {
     const level = match[1].length;
     const text = match[2].trim();
@@ -70,4 +71,3 @@ export function extractHeadings(content: string): Heading[] {
 
   return headings;
 }
-

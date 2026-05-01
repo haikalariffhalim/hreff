@@ -16,6 +16,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
   },
-  "types": ["bun"],
-  "include": ["src", "scripts", "convex"],
+  "include": ["src", "scripts"],
+  "references": [{ "path": "./tsconfig.node.json" }],
 }

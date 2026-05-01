@@ -1,5 +1,5 @@
 [build]
-  command = "npm ci --include=dev && npx convex deploy --cmd 'npm run build'"
+  command = "bun ci --include=dev && npx convex deploy --cmd 'npm run build'"
   publish = "dist"
 
 [build.environment]

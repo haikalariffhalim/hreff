@@ -617,7 +617,7 @@ export const siteConfig: SiteConfig = {
   // Note: Content must be pushed to GitHub for AI links to work
   gitHubRepo: {
     owner: "haikalariffhalim", // GitHub username or organization
-    repo: "markdown-site", // Repository name
+    repo: "hreff.dev", // Repository name
     branch: "main", // Default branch
     contentPath: "public/raw", // Path to raw markdown files
   },
@@ -648,9 +648,9 @@ export const siteConfig: SiteConfig = {
   // Custom homepage uses the page/post's full content and features (sidebar, copy dropdown, etc.)
   // Featured section is NOT shown on custom homepage (only on default Home component)
   homepage: {
-    type: "default", // Options: "default" (standard Home component), "page" (use a static page), or "post" (use a blog post)
-    slug: "undefined", // Required if type is "page" or "post" - the slug of the page/post to use default is undefined
-    originalHomeRoute: "/home", // Route to access the original homepage when custom homepage is set
+    type: "page", // Options: "default" (standard Home component), "page" (use a static page), or "post" (use a blog post)
+    slug: "/", // Required if type is "page" or "post" - the slug of the page/post to use default is undefined
+    originalHomeRoute: "/", // Route to access the original homepage when custom homepage is set
   },
 
   // AI Chat configuration
@@ -722,7 +722,7 @@ export const siteConfig: SiteConfig = {
       { platform: "discord", url: "https://www.convex.dev/community/" },
     ],
     copyright: {
-      siteName: "MarkDown Sync is open-source", // Update with your site/company name
+      siteName: "hreff.dev is open-source", // Update with your site/company name
       showYear: true, // Auto-updates to current year
     },
   },
@@ -777,7 +777,7 @@ export const siteConfig: SiteConfig = {
   // Runs on Netlify Edge Functions at /mcp endpoint
   // Set MCP_API_KEY in Netlify env vars for authenticated access
   mcpServer: {
-    enabled: true, // Global toggle for MCP server
+    enabled: false, // Global toggle for MCP server
     endpoint: "/mcp", // Endpoint path
     publicRateLimit: 50, // Requests per minute for public access (Netlify rate limiting)
     authenticatedRateLimit: 1000, // Requests per minute with API key
@@ -796,12 +796,12 @@ export const siteConfig: SiteConfig = {
 
   // Auth mode configuration
   auth: {
-    mode: "convex-auth",
+    mode: "workos",
   },
 
   // Hosting mode configuration
   hosting: {
-    mode: "convex-self-hosted",
+    mode: "netlify",
   },
 
   compat: {
