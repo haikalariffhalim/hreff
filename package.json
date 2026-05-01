@@ -3,9 +3,6 @@
   "private": true,
   "version": "1.0.1",
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "dev:vite": "bunx --bun vite",
     "dev:convex": "bunx convex dev",

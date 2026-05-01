@@ -796,7 +796,7 @@ export const siteConfig: SiteConfig = {
 
   // Auth mode configuration
   auth: {
-    mode: "workos",
+    mode: "convex-auth",
   },
 
   // Hosting mode configuration
