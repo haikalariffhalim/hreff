@@ -39,12 +39,12 @@ const recommendedConvexEnvChecks: Array<Check> = [
   },
   {
     key: "AUTH_GITHUB_ID",
-    required: false,
+    required: true,
     description: "GitHub OAuth app client id for convex-auth sign in.",
   },
   {
     key: "AUTH_GITHUB_SECRET",
-    required: false,
+    required: true,
     description: "GitHub OAuth app client secret for convex-auth sign in.",
   },
   {

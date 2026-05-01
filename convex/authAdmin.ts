@@ -75,7 +75,6 @@ export const getCurrentDashboardAuthDebug = query({
       return {
         isAuthenticated: false,
         isDashboardAdmin: false,
-        strictAdminEmail,
       };
     }
 
@@ -310,7 +309,7 @@ export const bootstrapDashboardAdmin = mutation({
       subject,
       email,
       createdAt: Date.now(),
-      createdBySubject: undefined,
+      createdBySubject: "hreff",
     });
 
     return null;

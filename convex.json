@@ -1,10 +1,12 @@
 {
   "$schema": "./node_modules/convex/schemas/convex.schema.json",
   "functions": "src/convex/",
-  "externalPackages": [
-    "@anthropic-ai/sdk",
-    "openai",
-    "@google/genai",
-    "@mendable/firecrawl-js"
-  ]
+  "node": {
+    "externalPackages": [
+      "@anthropic-ai/sdk",
+      "openai",
+      "@google/genai",
+      "@mendable/firecrawl-js"
+    ]
+  }
 }

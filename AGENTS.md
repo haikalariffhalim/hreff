@@ -4,7 +4,7 @@ Instructions for AI coding agents working on this codebase.
 
 ## Project overview
 
-Your content is instantly available to browsers, LLMs, and AI agents.. Write markdown, sync from the terminal. Your content is instantly available to browsers, LLMs, and AI agents. Built on Convex.
+A personal footprint by Haikal Ariff . Write markdown, sync from the terminal. Your content is instantly available to browsers, LLMs, and AI agents. Built on Convex.
 
 ## Default and legacy modes
 
@@ -31,14 +31,14 @@ Your content is instantly available to browsers, LLMs, and AI agents.. Write mar
 
 ## Current Status
 
-- **Site Name**: markdown sync
-- **Site Title**: markdown sync framework
-- **Site URL**: https://www.markdown.fast
+- **Site Name**: hreff.dev
+- **Site Title**: A personal footprint by Haikal Ariff
+- **Site URL**: https://hreff.dev
 - **Total Posts**: 24
 - **Total Pages**: 4
-- **Wiki Pages**: 44
+- **Wiki Pages**: 0
 - **Latest Post**: 2026-04-14
-- **Last Updated**: 2026-04-27T05:31:00.362Z
+- **Last Updated**: 2026-05-01T03:13:17.740Z
 
 ## Tech stack
 

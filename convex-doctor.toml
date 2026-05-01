@@ -23,13 +23,12 @@
 "schema/deep-nesting" = "off"
 "schema/array-relationships" = "off"
 "perf/missing-index-on-foreign-key" = "off"
-"arch/duplicated-auth" = "off"
+"arch/duplicated-auth" = "on"
 "arch/monolithic-file" = "off"
 "arch/large-handler" = "off"
 
 [ignore]
 files = [
   "convex/_generated/**",
-  "convex/authComponent.ts",
   "convex/demo.ts",
 ]
