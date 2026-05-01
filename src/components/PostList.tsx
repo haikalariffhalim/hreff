@@ -31,7 +31,7 @@ function groupByYear(posts: Post[]): Record<string, Post[]> {
       acc[year].push(post);
       return acc;
     },
-    {} as Record<string, Post[]>
+    {} as Record<string, Post[]>,
   );
 }
 
@@ -43,11 +43,11 @@ export default function PostList({
 }: PostListProps) {
   // Sort posts by date descending
   const sortedPosts = [...posts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 
   // Card view: render all posts in a grid
-  if (viewMode === "cards") {
+  if (viewMode === "list") {
     // Apply column class for 2 or 3 columns
     const cardGridClass =
       columns === 2 ? "post-cards post-cards-2col" : "post-cards";
@@ -120,4 +120,3 @@ export default function PostList({
     </div>
   );
 }
-

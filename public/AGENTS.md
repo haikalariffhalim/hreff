@@ -34,11 +34,10 @@ A personal footprint by Haikal Ariff . Write markdown, sync from the terminal. Y
 - **Site Name**: hreff.dev
 - **Site Title**: A personal footprint by Haikal Ariff
 - **Site URL**: https://hreff.dev
-- **Total Posts**: 24
-- **Total Pages**: 4
+- **Total Posts**: 0
+- **Total Pages**: 0
 - **Wiki Pages**: 0
-- **Latest Post**: 2026-04-14
-- **Last Updated**: 2026-05-01T03:13:17.740Z
+- **Last Updated**: 2026-05-01T04:32:17.814Z
 
 ## Tech stack
 

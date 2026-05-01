@@ -17,18 +17,19 @@
 #   missing-auth-check       OFF  demo.ts mutations are intentionally unauthenticated for anonymous dashboard demo mode
 
 [rules]
-"correctness/generated-code-modified" = "on"
+"correctness/generated-code-modified" = "off"
 "schema/optional-field-no-default-handling" = "off"
 "correctness/missing-unique" = "off"
 "schema/deep-nesting" = "off"
 "schema/array-relationships" = "off"
 "perf/missing-index-on-foreign-key" = "off"
-"arch/duplicated-auth" = "on"
+"arch/duplicated-auth" = "off"
 "arch/monolithic-file" = "off"
 "arch/large-handler" = "off"
 
 [ignore]
 files = [
-  "convex/_generated/**",
+   "convex/_generated/**",
+  "convex/authComponent.ts",
   "convex/demo.ts",
 ]

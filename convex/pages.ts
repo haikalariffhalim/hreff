@@ -7,7 +7,10 @@ const ADMIN_PAGE_QUERY_LIMIT = 500;
 const PUBLIC_PAGE_QUERY_LIMIT = 250;
 const SYNC_PAGE_QUERY_LIMIT = 2000;
 
-function comparePageOrder(a: { order?: number; title: string }, b: { order?: number; title: string }): number {
+function comparePageOrder(
+  a: { order?: number; title: string },
+  b: { order?: number; title: string },
+): number {
   const orderA = a.order ?? 999;
   const orderB = b.order ?? 999;
   if (orderA !== orderB) return orderA - orderB;
@@ -52,7 +55,9 @@ export const listAll = query({
       featuredOrder: v.optional(v.number()),
       authorName: v.optional(v.string()),
       authorImage: v.optional(v.string()),
-      source: v.optional(v.union(v.literal("dashboard"), v.literal("sync"), v.literal("demo"))),
+      source: v.optional(
+        v.union(v.literal("dashboard"), v.literal("sync"), v.literal("demo")),
+      ),
     }),
   ),
   handler: async (ctx) => {
@@ -431,7 +436,9 @@ export const syncPagesPublic = mutation({
     const incomingSlugs = new Set(args.pages.map((p) => p.slug));
 
     // Get all existing pages
-    const existingPages = await ctx.db.query("pages").take(SYNC_PAGE_QUERY_LIMIT);
+    const existingPages = await ctx.db
+      .query("pages")
+      .take(SYNC_PAGE_QUERY_LIMIT);
     const existingBySlug = new Map(existingPages.map((p) => [p.slug, p]));
 
     // Upsert incoming pages (only if source !== "dashboard")
@@ -504,7 +511,11 @@ export const syncPagesPublic = mutation({
 
     // Delete pages that no longer exist in the repo (but not dashboard or demo pages)
     for (const existing of existingPages) {
-      if (!incomingSlugs.has(existing.slug) && existing.source !== "dashboard" && existing.source !== "demo") {
+      if (
+        !incomingSlugs.has(existing.slug) &&
+        existing.source !== "dashboard" &&
+        existing.source !== "demo"
+      ) {
         await ctx.db.delete(existing._id);
         deleted++;
       }

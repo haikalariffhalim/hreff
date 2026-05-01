@@ -183,6 +183,7 @@ function CodeCopyButton({ code }: { code: string }) {
 
   return (
     <button
+      type="button"
       className="code-copy-button"
       onClick={handleCopy}
       aria-label={copied ? "Copied!" : "Copy code"}
@@ -207,6 +208,7 @@ function InlineCopyButton({ command }: { command: string }) {
 
   return (
     <button
+      type="button"
       className="inline-copy-button"
       onClick={handleCopy}
       aria-label={copied ? "Copied!" : "Copy command"}
@@ -228,20 +230,26 @@ function stripHtmlComments(content: string): string {
     newsletter: "___NEWSLETTER_PLACEHOLDER___",
     contactform: "___CONTACTFORM_PLACEHOLDER___",
   };
-  
+
   let processed = content;
-  
+
   // Replace special placeholders with markers
-  processed = processed.replace(/<!--\s*newsletter\s*-->/gi, markers.newsletter);
-  processed = processed.replace(/<!--\s*contactform\s*-->/gi, markers.contactform);
-  
+  processed = processed.replace(
+    /<!--\s*newsletter\s*-->/gi,
+    markers.newsletter,
+  );
+  processed = processed.replace(
+    /<!--\s*contactform\s*-->/gi,
+    markers.contactform,
+  );
+
   // Remove all remaining HTML comments (including multi-line)
   processed = processed.replace(/<!--[\s\S]*?-->/g, "");
-  
+
   // Restore special placeholders
   processed = processed.replace(markers.newsletter, "<!-- newsletter -->");
   processed = processed.replace(markers.contactform, "<!-- contactform -->");
-  
+
   return processed;
 }
 
@@ -383,7 +391,9 @@ export default function Home() {
 
   // Check if posts should be shown on homepage
   const showPostsOnHome = siteConfig.postsDisplay.showOnHome;
-  const dashboardNotice = new URLSearchParams(location.search).get("dashboardNotice");
+  const dashboardNotice = new URLSearchParams(location.search).get(
+    "dashboardNotice",
+  );
   const showNotAdminNotice = dashboardNotice === "not-admin";
   const isAuthenticated = useQuery(
     api.authAdmin.isCurrentUserAuthenticated,
@@ -419,7 +429,9 @@ export default function Home() {
     <div className="home">
       {showNotAdminNotice && (
         <div className="home-dashboard-notice" role="status">
-          <span>You are not an admin and cannot access dashboard features.</span>
+          <span>
+            You are not an admin and cannot access dashboard features.
+          </span>
           <div className="home-dashboard-notice-actions">
             {isAuthenticated && (
               <button
@@ -555,7 +567,11 @@ export default function Home() {
                 },
                 // Blockquote with blog styling
                 blockquote({ children }) {
-                  return <blockquote className="blog-blockquote">{children}</blockquote>;
+                  return (
+                    <blockquote className="blog-blockquote">
+                      {children}
+                    </blockquote>
+                  );
                 },
                 // Horizontal rule with blog styling
                 hr() {
@@ -582,7 +598,11 @@ export default function Home() {
 
                   if (isInline) {
                     return (
-                      <code className="inline-code" style={style} {...restProps}>
+                      <code
+                        className="inline-code"
+                        style={style}
+                        {...restProps}
+                      >
                         {children}
                       </code>
                     );
@@ -616,7 +636,9 @@ export default function Home() {
                     <div
                       className={`code-block-wrapper ${isTextBlock ? "code-block-text" : ""}`}
                     >
-                      {match && <span className="code-language">{match[1]}</span>}
+                      {match && (
+                        <span className="code-language">{match[1]}</span>
+                      )}
                       <CodeCopyButton code={codeString} />
                       <SyntaxHighlighter
                         style={getCodeTheme()}
@@ -669,6 +691,7 @@ export default function Home() {
               <p className="home-featured-intro">{siteConfig.featuredTitle}</p>
               {siteConfig.showViewToggle && (
                 <button
+                  type="button"
                   className="view-toggle-button"
                   onClick={toggleViewMode}
                   aria-label={`Switch to ${viewMode === "list" ? "card" : "list"} view`}
@@ -684,6 +707,7 @@ export default function Home() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
+                      <title>svg</title>
                       <rect x="3" y="3" width="7" height="7" />
                       <rect x="14" y="3" width="7" height="7" />
                       <rect x="3" y="14" width="7" height="7" />
@@ -700,6 +724,7 @@ export default function Home() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
+                      <title>svg</title>
                       <line x1="8" y1="6" x2="21" y2="6" />
                       <line x1="8" y1="12" x2="21" y2="12" />
                       <line x1="8" y1="18" x2="21" y2="18" />

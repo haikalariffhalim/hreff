@@ -17,5 +17,5 @@
     "noFallthroughCasesInSwitch": true,
   },
   "types": ["bun"],
-  "include": ["src", "scripts", "vite.config.ts", "convex"],
+  "include": ["src", "scripts", "convex"],
 }

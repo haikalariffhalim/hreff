@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ReactNode } from "react";
 
 // IMPORTANT: Keep this file in sync with Dashboard Config (src/pages/Dashboard.tsx ConfigSection)
 // When adding/modifying options here, update the Dashboard Config UI to match.
@@ -346,7 +346,7 @@ export interface SiteConfig {
   defaultTheme?: Theme;
 
   // Featured section configuration
-  featuredViewMode: "list" | "list";
+  featuredViewMode: "cards" | "list";
   featuredTitle: string; // Featured section title (e.g., "Get started:", "Featured", "Popular")
   showViewToggle: boolean;
 
@@ -458,12 +458,12 @@ export interface SiteConfig {
 // Customize this for your site
 export const siteConfig: SiteConfig = {
   // Basic site info
-  name: "hreff.dev",
-  title: "A personal footprint by Haikal Ariff",
+  name: "markdown sync",
+  title: "markdown sync framework",
   // Optional logo/header image (place in public/images/, set to null to hide)
   logo: "/images/logo.svg",
   intro: null, // Set in Home.tsx to allow JSX with links
-  bio: ` building and creating   `,
+  bio: `Your content is instantly available to browsers, LLMs, and AI agents.`,
 
   // Font family configuration
   // Options: "serif" (New York), "sans" (system fonts), "monospace" (IBM Plex Mono)
@@ -471,11 +471,11 @@ export const siteConfig: SiteConfig = {
 
   // Default theme configuration
   // Options: "dark", "light", "tan", "cloud"
-  defaultTheme: "dark",
+  defaultTheme: "tan",
 
   // Featured section configuration
   // viewMode: 'list' shows bullet list, 'cards' shows card grid with excerpts
-  featuredViewMode: "list",
+  featuredViewMode: "cards",
   // Featured section title (e.g., "Get started:", "Featured", "Popular")
   featuredTitle: "Get started:",
   // Allow users to toggle between list and card views
@@ -531,7 +531,7 @@ export const siteConfig: SiteConfig = {
   // GitHub contributions graph configuration
   // Set enabled to false to hide, or change username to your GitHub username
   gitHubContributions: {
-    enabled: false, // Set to false to hide the contributions graph
+    enabled: true, // Set to false to hide the contributions graph
     username: "haikalariffhalim", // Your GitHub username
     showYearNavigation: true, // Show arrows to navigate between years
     linkToProfile: true, // Click graph to open GitHub profile
@@ -558,7 +558,7 @@ export const siteConfig: SiteConfig = {
   blogPage: {
     enabled: true, // Enable the /blog route
     showInNav: true, // Show "Blog" link in navigation
-    title: "blog", // Page title
+    title: "Blog", // Page title
     description: "All posts from the blog, sorted by date.", // Optional description
     order: 2, // Nav order (lower = first, e.g., 0 = first, 5 = after pages with order 0-4)
     viewMode: "cards", // Default view mode: "list" or "cards"
@@ -617,9 +617,9 @@ export const siteConfig: SiteConfig = {
   // Note: Content must be pushed to GitHub for AI links to work
   gitHubRepo: {
     owner: "haikalariffhalim", // GitHub username or organization
-    repo: "hreff.dev", // Repository name
+    repo: "markdown-site", // Repository name
     branch: "main", // Default branch
-    contentPath: "content", // Path to raw markdown files
+    contentPath: "public/raw", // Path to raw markdown files
   },
 
   // Right sidebar configuration
@@ -648,8 +648,8 @@ export const siteConfig: SiteConfig = {
   // Custom homepage uses the page/post's full content and features (sidebar, copy dropdown, etc.)
   // Featured section is NOT shown on custom homepage (only on default Home component)
   homepage: {
-    type: "post", // Options: "default" (standard Home component), "page" (use a static page), or "post" (use a blog post)
-    slug: undefined, // Required if type is "page" or "post" - the slug of the page/post to use default is undefined
+    type: "default", // Options: "default" (standard Home component), "page" (use a static page), or "post" (use a blog post)
+    slug: "undefined", // Required if type is "page" or "post" - the slug of the page/post to use default is undefined
     originalHomeRoute: "/home", // Route to access the original homepage when custom homepage is set
   },
 
@@ -714,7 +714,7 @@ export const siteConfig: SiteConfig = {
         platform: "github",
         url: "https://github.com/haikalariffhalim/markdown-site",
       },
-      { platform: "twitter", url: "https://x.com/haikel_areff" },
+      { platform: "twitter", url: "https://x.com/haikalariffhalim" },
       {
         platform: "linkedin",
         url: "https://www.linkedin.com/in/haikalariffhalim/",
@@ -722,7 +722,7 @@ export const siteConfig: SiteConfig = {
       { platform: "discord", url: "https://www.convex.dev/community/" },
     ],
     copyright: {
-      siteName: "hreff.dev", // Update with your site/company name
+      siteName: "MarkDown Sync is open-source", // Update with your site/company name
       showYear: true, // Auto-updates to current year
     },
   },
@@ -732,15 +732,15 @@ export const siteConfig: SiteConfig = {
   // Hidden from nav by default (no auth - security through obscurity)
   newsletterAdmin: {
     enabled: false, // Global toggle for admin UI
-    showInNav: true, // Hide from navigation for security
+    showInNav: false, // Hide from navigation for security
   },
 
   // Stats page configuration
   // Controls access to the /stats route for viewing site analytics
   // Set enabled: false to make stats page private (route still accessible but shows disabled message)
   statsPage: {
-    enabled: true, // Global toggle for stats page
-    showInNav: true, // Show link in navigation (also controlled via hardcodedNavItems)
+    enabled: false, // Global toggle for stats page
+    showInNav: false, // Show link in navigation (also controlled via hardcodedNavItems)
   },
 
   // Docs section configuration
@@ -752,7 +752,7 @@ export const siteConfig: SiteConfig = {
     slug: "docs", // Base URL: /docs
     title: "Docs", // Page title
     showInNav: true, // Show "Docs" link in navigation
-    order: 2, // Nav order (lower = first)
+    order: 1, // Nav order (lower = first)
     defaultExpanded: true, // Expand all sidebar groups by default
   },
 
@@ -790,13 +790,13 @@ export const siteConfig: SiteConfig = {
   // WARNING: When requireAuth is false, anyone can access the dashboard
   dashboard: {
     enabled: true,
-    requireAuth: false,
+    requireAuth: true,
     showInNav: true,
   },
 
   // Auth mode configuration
   auth: {
-    mode: "true",
+    mode: "convex-auth",
   },
 
   // Hosting mode configuration
@@ -813,7 +813,7 @@ export const siteConfig: SiteConfig = {
   // Requires BUNNY_API_KEY, BUNNY_STORAGE_ZONE, BUNNY_CDN_HOSTNAME in Convex dashboard
   media: {
     enabled: true,
-    provider: "r2",
+    provider: "convex",
     maxFileSize: 10, // Max file size in MB
     allowedTypes: ["image/png", "image/jpeg", "image/gif", "image/webp"],
   },
@@ -869,8 +869,8 @@ export const siteConfig: SiteConfig = {
   // Set your Twitter handle for twitter:site meta tag
   // Leave empty if you don't want to include twitter:site
   twitter: {
-    site: "@haikel_areff", // Your Twitter handle (e.g., "@yoursite")
-    creator: "haikalariffhalim", // Default creator handle
+    site: "@haikalariffhalim", // Your Twitter handle (e.g., "@yoursite")
+    creator: "@haikalariffhalim", // Default creator handle
   },
 
   // Semantic search configuration
