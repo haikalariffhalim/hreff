@@ -14,10 +14,10 @@ const HEARTBEAT_DEBOUNCE_MS = 45 * 1000;
 const HEARTBEAT_JITTER_MS = 5 * 1000;
 
 // Session ID key in localStorage
-const SESSION_ID_KEY = "markdown_blog_session_id";
+const SESSION_ID_KEY = "session_id";
 
 // BroadcastChannel name for cross-tab heartbeat coordination
-const HEARTBEAT_CHANNEL_NAME = "markdown_sync_heartbeat";
+const HEARTBEAT_CHANNEL_NAME = "sync_heartbeat";
 
 // Geo data interface from Netlify edge function
 interface GeoData {
@@ -111,7 +111,11 @@ export function usePageTracking(): void {
 
     // Claim leadership with our tab ID and timestamp
     const claimLeadership = () => {
-      channel.postMessage({ type: "claim", tabId: tabIdRef.current, timestamp: Date.now() });
+      channel.postMessage({
+        type: "claim",
+        tabId: tabIdRef.current,
+        timestamp: Date.now(),
+      });
     };
 
     // Announce presence immediately
@@ -175,10 +179,10 @@ export function usePageTracking(): void {
       if (isLocalhost) {
         // Use mock geo data for localhost testing
         geoDataRef.current = {
-          city: "San Francisco",
-          country: "US",
-          latitude: 37.7749,
-          longitude: -122.4194,
+          city: "Kuala Lumpur",
+          country: "MY",
+          latitude: 101.7947751,
+          longitude: 2.8988781,
         };
       } else {
         // Fetch real geo data from Netlify edge function in production
@@ -248,7 +252,7 @@ export function usePageTracking(): void {
         isHeartbeatPending.current = false;
       }
     },
-    [heartbeatMutation, isStatsEnabled]
+    [heartbeatMutation, isStatsEnabled],
   );
 
   // Record page view when path changes (only if stats enabled)

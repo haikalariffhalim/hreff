@@ -67,7 +67,9 @@ function loadForkConfig(): ForkConfig | null {
       return config;
     }
   } catch (error) {
-    console.warn("Could not load fork-config.json, falling back to siteConfig.ts");
+    console.warn(
+      "Could not load fork-config.json, falling back to siteConfig.ts",
+    );
   }
   return null;
 }
@@ -78,7 +80,7 @@ interface SiteConfigData {
   title: string;
   bio: string;
   description?: string;
-  siteUrl?: string;  // Added to pass URL from fork-config.json
+  siteUrl?: string; // Added to pass URL from fork-config.json
   gitHubRepo?: {
     owner: string;
     repo: string;
@@ -167,12 +169,8 @@ function loadSiteConfig(): SiteConfigData {
       return {
         name: nameMatch?.[1] || "Your Site Name",
         title: titleMatch?.[1] || "Your Site Title",
-        bio:
-          bioMatch?.[1] ||
-          "Your site description here.",
-        description:
-          bioMatch?.[1] ||
-          "Your site description here.",
+        bio: bioMatch?.[1] || "Your site description here.",
+        description: bioMatch?.[1] || "Your site description here.",
         gitHubRepo,
       };
     }
@@ -207,7 +205,7 @@ function getSiteUrl(siteConfig?: SiteConfigData): string {
     return process.env.VITE_SITE_URL;
   }
   // 4. Return placeholder (user should configure)
-  return "https://yoursite.example.com";
+  return "https://hreff.dev";
 }
 
 // Build GitHub URL from repo config or fork-config.json
@@ -242,7 +240,8 @@ function updateClaudeMd(
 <!-- Site: ${siteConfig.name} | Posts: ${postCount} | Pages: ${pageCount} | Updated: ${new Date().toISOString()} -->`;
 
   // Check if status comment exists
-  const commentRegex = /<!-- Auto-updated by sync:discovery -->[\s\S]*?<!-- Site:.*?-->/;
+  const commentRegex =
+    /<!-- Auto-updated by sync:discovery -->[\s\S]*?<!-- Site:.*?-->/;
   if (content.match(commentRegex)) {
     // Replace existing comment
     content = content.replace(commentRegex, statusComment);
@@ -273,7 +272,12 @@ function updateAgentsMd(
   postCount: number,
   pageCount: number,
   latestPostDate?: string,
-  wikiPages?: Array<{ slug: string; title: string; pageType: string; category?: string }>,
+  wikiPages?: Array<{
+    slug: string;
+    title: string;
+    pageType: string;
+    category?: string;
+  }>,
 ): string {
   const wikiCount = wikiPages?.length ?? 0;
 
@@ -332,14 +336,16 @@ function updateAgentsMd(
       content = content.replace(wikiRegex, wikiSection.trim() + "\n");
     } else {
       // Insert before "## Content import" if it exists, otherwise before "## Environment files"
-      const insertBefore = content.indexOf("## Content import") > -1
-        ? content.indexOf("## Content import")
-        : content.indexOf("## Environment files") > -1
-          ? content.indexOf("## Environment files")
-          : content.length;
+      const insertBefore =
+        content.indexOf("## Content import") > -1
+          ? content.indexOf("## Content import")
+          : content.indexOf("## Environment files") > -1
+            ? content.indexOf("## Environment files")
+            : content.length;
       content =
         content.slice(0, insertBefore) +
-        "\n" + wikiSection +
+        "\n" +
+        wikiSection +
         content.slice(insertBefore);
     }
   }
@@ -353,7 +359,12 @@ function generateLlmsTxt(
   siteUrl: string,
   postCount: number,
   latestPostDate?: string,
-  wikiPages?: Array<{ slug: string; title: string; pageType: string; category?: string }>,
+  wikiPages?: Array<{
+    slug: string;
+    title: string;
+    pageType: string;
+    category?: string;
+  }>,
 ): string {
   const githubUrl = getGitHubUrl(siteConfig);
   const wikiCount = wikiPages?.length ?? 0;
@@ -512,7 +523,12 @@ async function syncDiscoveryFiles() {
   let pageCount = 0;
   let latestPostDate: string | undefined;
 
-  let wikiPages: Array<{ slug: string; title: string; pageType: string; category?: string }> = [];
+  let wikiPages: Array<{
+    slug: string;
+    title: string;
+    pageType: string;
+    category?: string;
+  }> = [];
 
   try {
     const [posts, pages] = await Promise.all([
@@ -619,10 +635,14 @@ async function syncDiscoveryFiles() {
   console.log(`  Updated: ${llmsPath}`);
 
   console.log("\nDiscovery files sync complete!");
-  console.log(`  Updated AGENTS.md with app-specific context (${wikiPages.length} wiki pages)`);
+  console.log(
+    `  Updated AGENTS.md with app-specific context (${wikiPages.length} wiki pages)`,
+  );
   console.log(`  Copied AGENTS.md to public/ for web access`);
   console.log(`  Updated CLAUDE.md with current status`);
-  console.log(`  Updated llms.txt with ${postCount} posts and ${wikiPages.length} wiki pages`);
+  console.log(
+    `  Updated llms.txt with ${postCount} posts and ${wikiPages.length} wiki pages`,
+  );
 }
 
 // Run the sync

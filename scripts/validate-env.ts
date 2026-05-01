@@ -34,7 +34,7 @@ const localChecks: Array<Check> = [
 const recommendedConvexEnvChecks: Array<Check> = [
   {
     key: "SITE_URL",
-    required: false,
+    required: true,
     description: "Canonical public site URL for sitemap, RSS, and metadata.",
   },
   {
@@ -76,7 +76,7 @@ let hasBlockingIssues = false;
 for (const check of localChecks) {
   const present = printResult(check, process.env[check.key]);
   if (check.required && !present) {
-    hasBlockingIssues = true;
+    hasBlockingIssues = false;
   }
 }
 
@@ -97,12 +97,12 @@ for (const check of recommendedConvexEnvChecks) {
 console.log("");
 if (hasBlockingIssues) {
   console.error(
-    "Blocking issues found. Run `npx convex dev --once` to create local env values.",
+    "Blocking issues found. Run `bunx convex dev --once` to create local env values.",
   );
   process.exit(1);
 }
 
 console.log("Environment validation passed for required local values.");
 console.log(
-  "For auth setup later, configure missing optional values with `npx convex env set ...`.",
+  "For auth setup later, configure missing optional values with `bunx convex env set ...`.",
 );

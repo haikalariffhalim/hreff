@@ -3,35 +3,33 @@
   "private": true,
   "version": "1.0.1",
   "type": "module",
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
-    "dev": "vite",
-    "dev:convex": "convex dev",
-    "build": "bunx vite build",
+    "dev:vite": "bunx --bun vite",
+    "dev:convex": "bunx convex dev",
+    "dev": "bun task dev convex:::vite",
+    "build": "bunx --bun vite build",
+    "serve": "bunx --bun vite preview",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview",
-    "sync": "bunx tsx scripts/sync-posts.ts",
-    "sync:prod": "SYNC_ENV=production bunx tsx scripts/sync-posts.ts",
-    "sync:discovery": "bunx tsx scripts/sync-discovery-files.ts",
-    "sync:discovery:prod": "SYNC_ENV=production bunx tsx scripts/sync-discovery-files.ts",
-    "sync:wiki": "bunx tsx scripts/sync-wiki.ts",
-    "sync:wiki:prod": "SYNC_ENV=production bunx tsx scripts/sync-wiki.ts",
+    "lint": "eslint . --ext ts, --report-unused-disable-directives --max-warnings 0",
+    "sync": "bun run scripts/sync-posts.ts",
+    "sync:prod": "SYNC_ENV=production bun run scripts/sync-posts.ts",
+    "sync:discovery": "bun run scripts/sync-discovery-files.ts",
+    "sync:discovery:prod": "SYNC_ENV=production bun run scripts/sync-discovery-files.ts",
+    "sync:wiki": "bun run scripts/sync-wiki.ts",
+    "sync:wiki:prod": "SYNC_ENV=production bun run scripts/sync-wiki.ts",
     "sync:all": "bun run sync && bun run sync:wiki && bun run sync:discovery",
     "sync:all:prod": "bun run sync:prod && bun run sync:wiki:prod && bun run sync:discovery:prod",
-    "export:db": "bunx tsx scripts/export-db-posts.ts",
-    "export:db:prod": "SYNC_ENV=production bunx tsx scripts/export-db-posts.ts",
-    "import": "bunx tsx scripts/import-url.ts",
-    "configure": "bunx tsx scripts/configure-fork.ts",
-    "newsletter:send": "bunx tsx scripts/send-newsletter.ts",
-    "newsletter:send:stats": "bunx tsx scripts/send-newsletter-stats.ts",
-    "sync-server": "bunx tsx scripts/sync-server.ts",
-    "validate:env": "bunx tsx scripts/validate-env.ts",
-    "validate:env:prod": "bunx tsx scripts/validate-env.ts --prod",
-    "verify:deploy": "bunx tsx scripts/verify-deploy.ts",
-    "verify:deploy:prod": "bunx tsx scripts/verify-deploy.ts --prod",
+    "export:db": "bun run scripts/export-db-posts.ts",
+    "export:db:prod": "SYNC_ENV=production bun run scripts/export-db-posts.ts",
+    "import": "bun run scripts/import-url.ts",
+    "configure": "bun run scripts/configure-fork.ts",
+    "newsletter:send": "bun run scripts/send-newsletter.ts",
+    "newsletter:send:stats": "bun run scripts/send-newsletter-stats.ts",
+    "sync-server": "bun run scripts/sync-server.ts",
+    "validate:env": "bun run scripts/validate-env.ts",
+    "validate:env:prod": "bun run scripts/validate-env.ts --prod",
+    "verify:deploy": "bun run scripts/verify-deploy.ts",
+    "verify:deploy:prod": "bun run scripts/verify-deploy.ts --prod",
     "deploy": "bunx @convex-dev/self-hosting deploy",
     "deploy:dev": "bun run build && rm -rf dist/raw && bunx @convex-dev/self-hosting upload --dist ./dist",
     "deploy:static": "bunx @convex-dev/self-hosting upload --build --prod",
@@ -84,6 +82,7 @@
   },
   "devDependencies": {
     "@convex-dev/eslint-plugin": "^1.1.1",
+    "@types/bun": "^1.3.13",
     "@types/node": "^25.0.2",
     "@types/react": "^18.2.56",
     "@types/react-dom": "^18.2.19",
@@ -97,16 +96,7 @@
     "eslint": "^8.56.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
-    "tsx": "^4.7.1",
     "typescript": "^5.2.2",
     "vite": "7.3.2"
-  },
-  "overrides": {
-    "@convex-dev/r2": {
-      "uuid": "^14.0.0"
-    },
-    "@robelest/samlify": {
-      "uuid": "^14.0.0"
-    }
   }
 }

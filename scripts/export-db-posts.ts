@@ -107,44 +107,37 @@ function generatePostMarkdown(post: Post): string {
   // Optional fields
   if (post.readTime) frontmatter.push(`readTime: "${post.readTime}"`);
   if (post.image) frontmatter.push(`image: "${post.image}"`);
-  if (post.showImageAtTop !== undefined)
+  if (post.showImageAtTop)
     frontmatter.push(`showImageAtTop: ${post.showImageAtTop}`);
   if (post.excerpt)
     frontmatter.push(`excerpt: "${post.excerpt.replace(/"/g, '\\"')}"`);
-  if (post.featured !== undefined) frontmatter.push(`featured: ${post.featured}`);
-  if (post.featuredOrder !== undefined)
+  if (post.featured) frontmatter.push(`featured: ${post.featured}`);
+  if (post.featuredOrder)
     frontmatter.push(`featuredOrder: ${post.featuredOrder}`);
   if (post.authorName) frontmatter.push(`authorName: "${post.authorName}"`);
   if (post.authorImage) frontmatter.push(`authorImage: "${post.authorImage}"`);
   if (post.layout) frontmatter.push(`layout: "${post.layout}"`);
-  if (post.rightSidebar !== undefined)
-    frontmatter.push(`rightSidebar: ${post.rightSidebar}`);
-  if (post.showFooter !== undefined)
-    frontmatter.push(`showFooter: ${post.showFooter}`);
+  if (post.rightSidebar) frontmatter.push(`rightSidebar: ${post.rightSidebar}`);
+  if (post.showFooter) frontmatter.push(`showFooter: ${post.showFooter}`);
   if (post.footer)
     frontmatter.push(`footer: "${post.footer.replace(/"/g, '\\"')}"`);
-  if (post.showSocialFooter !== undefined)
+  if (post.showSocialFooter)
     frontmatter.push(`showSocialFooter: ${post.showSocialFooter}`);
-  if (post.aiChat !== undefined) frontmatter.push(`aiChat: ${post.aiChat}`);
-  if (post.blogFeatured !== undefined)
-    frontmatter.push(`blogFeatured: ${post.blogFeatured}`);
-  if (post.newsletter !== undefined)
-    frontmatter.push(`newsletter: ${post.newsletter}`);
-  if (post.contactForm !== undefined)
-    frontmatter.push(`contactForm: ${post.contactForm}`);
-  if (post.unlisted !== undefined) frontmatter.push(`unlisted: ${post.unlisted}`);
-  if (post.docsSection !== undefined)
-    frontmatter.push(`docsSection: ${post.docsSection}`);
+  if (post.aiChat) frontmatter.push(`aiChat: ${post.aiChat}`);
+  if (post.blogFeatured) frontmatter.push(`blogFeatured: ${post.blogFeatured}`);
+  if (post.newsletter) frontmatter.push(`newsletter: ${post.newsletter}`);
+  if (post.contactForm) frontmatter.push(`contactForm: ${post.contactForm}`);
+  if (post.unlisted) frontmatter.push(`unlisted: ${post.unlisted}`);
+  if (post.docsSection) frontmatter.push(`docsSection: ${post.docsSection}`);
   if (post.docsSectionGroup)
     frontmatter.push(`docsSectionGroup: "${post.docsSectionGroup}"`);
-  if (post.docsSectionOrder !== undefined)
+  if (post.docsSectionOrder)
     frontmatter.push(`docsSectionOrder: ${post.docsSectionOrder}`);
-  if (post.docsSectionGroupOrder !== undefined)
+  if (post.docsSectionGroupOrder)
     frontmatter.push(`docsSectionGroupOrder: ${post.docsSectionGroupOrder}`);
   if (post.docsSectionGroupIcon)
     frontmatter.push(`docsSectionGroupIcon: "${post.docsSectionGroupIcon}"`);
-  if (post.docsLanding !== undefined)
-    frontmatter.push(`docsLanding: ${post.docsLanding}`);
+  if (post.docsLanding) frontmatter.push(`docsLanding: ${post.docsLanding}`);
 
   frontmatter.push("---");
 
@@ -158,46 +151,39 @@ function generatePageMarkdown(page: Page): string {
   frontmatter.push(`published: ${page.published}`);
 
   // Optional fields
-  if (page.order !== undefined) frontmatter.push(`order: ${page.order}`);
-  if (page.showInNav !== undefined)
-    frontmatter.push(`showInNav: ${page.showInNav}`);
+  if (page.order) frontmatter.push(`order: ${page.order}`);
+  if (page.showInNav) frontmatter.push(`showInNav: ${page.showInNav}`);
   if (page.excerpt)
     frontmatter.push(`excerpt: "${page.excerpt.replace(/"/g, '\\"')}"`);
   if (page.image) frontmatter.push(`image: "${page.image}"`);
-  if (page.showImageAtTop !== undefined)
+  if (page.showImageAtTop)
     frontmatter.push(`showImageAtTop: ${page.showImageAtTop}`);
-  if (page.featured !== undefined) frontmatter.push(`featured: ${page.featured}`);
-  if (page.featuredOrder !== undefined)
+  if (page.featured) frontmatter.push(`featured: ${page.featured}`);
+  if (page.featuredOrder)
     frontmatter.push(`featuredOrder: ${page.featuredOrder}`);
   if (page.authorName) frontmatter.push(`authorName: "${page.authorName}"`);
   if (page.authorImage) frontmatter.push(`authorImage: "${page.authorImage}"`);
   if (page.layout) frontmatter.push(`layout: "${page.layout}"`);
-  if (page.rightSidebar !== undefined)
-    frontmatter.push(`rightSidebar: ${page.rightSidebar}`);
-  if (page.showFooter !== undefined)
-    frontmatter.push(`showFooter: ${page.showFooter}`);
+  if (page.rightSidebar) frontmatter.push(`rightSidebar: ${page.rightSidebar}`);
+  if (page.showFooter) frontmatter.push(`showFooter: ${page.showFooter}`);
   if (page.footer)
     frontmatter.push(`footer: "${page.footer.replace(/"/g, '\\"')}"`);
-  if (page.showSocialFooter !== undefined)
+  if (page.showSocialFooter)
     frontmatter.push(`showSocialFooter: ${page.showSocialFooter}`);
-  if (page.aiChat !== undefined) frontmatter.push(`aiChat: ${page.aiChat}`);
-  if (page.contactForm !== undefined)
-    frontmatter.push(`contactForm: ${page.contactForm}`);
-  if (page.newsletter !== undefined)
-    frontmatter.push(`newsletter: ${page.newsletter}`);
+  if (page.aiChat) frontmatter.push(`aiChat: ${page.aiChat}`);
+  if (page.contactForm) frontmatter.push(`contactForm: ${page.contactForm}`);
+  if (page.newsletter) frontmatter.push(`newsletter: ${page.newsletter}`);
   if (page.textAlign) frontmatter.push(`textAlign: "${page.textAlign}"`);
-  if (page.docsSection !== undefined)
-    frontmatter.push(`docsSection: ${page.docsSection}`);
+  if (page.docsSection) frontmatter.push(`docsSection: ${page.docsSection}`);
   if (page.docsSectionGroup)
     frontmatter.push(`docsSectionGroup: "${page.docsSectionGroup}"`);
-  if (page.docsSectionOrder !== undefined)
+  if (page.docsSectionOrder)
     frontmatter.push(`docsSectionOrder: ${page.docsSectionOrder}`);
-  if (page.docsSectionGroupOrder !== undefined)
+  if (page.docsSectionGroupOrder)
     frontmatter.push(`docsSectionGroupOrder: ${page.docsSectionGroupOrder}`);
   if (page.docsSectionGroupIcon)
     frontmatter.push(`docsSectionGroupIcon: "${page.docsSectionGroupIcon}"`);
-  if (page.docsLanding !== undefined)
-    frontmatter.push(`docsLanding: ${page.docsLanding}`);
+  if (page.docsLanding) frontmatter.push(`docsLanding: ${page.docsLanding}`);
 
   frontmatter.push("---");
 
@@ -253,9 +239,15 @@ async function main() {
 
   if (exportedPosts + exportedPages > 0) {
     console.log("Next steps:");
-    console.log("  1. Review the exported files in content/blog/ and content/pages/");
-    console.log("  2. Run 'npm run sync' to sync them back (they will keep source: 'sync')");
-    console.log("  3. Delete the dashboard originals if you want to switch to file-based workflow");
+    console.log(
+      "  1. Review the exported files in content/blog/ and content/pages/",
+    );
+    console.log(
+      "  2. Run 'bun run sync' to sync them back (they will keep source: 'sync')",
+    );
+    console.log(
+      "  3. Delete the dashboard originals if you want to switch to file-based workflow",
+    );
   }
 }
 

@@ -109,8 +109,8 @@ export const getDashboardLoginOptions = query({
     );
     const oauthBaseConfigured = Boolean(
       process.env.CUSTOM_AUTH_SITE_URL ||
-        process.env.CONVEX_SITE_URL ||
-        process.env.SITE_URL,
+      process.env.CONVEX_SITE_URL ||
+      process.env.SITE_URL,
     );
     return { githubEnabled, oauthBaseConfigured };
   },
@@ -133,14 +133,16 @@ export const getAuthSetupStatus = query({
     );
     const oauthBaseConfigured = Boolean(
       process.env.CUSTOM_AUTH_SITE_URL ||
-        process.env.CONVEX_SITE_URL ||
-        process.env.SITE_URL,
+      process.env.CONVEX_SITE_URL ||
+      process.env.SITE_URL,
     );
-    const bootstrapKeyConfigured = Boolean(process.env.DASHBOARD_ADMIN_BOOTSTRAP_KEY);
+    const bootstrapKeyConfigured = Boolean(
+      process.env.DASHBOARD_ADMIN_BOOTSTRAP_KEY,
+    );
     const strictAdminEmailConfigured = Boolean(getStrictDashboardAdminEmail());
-    const adminCount = (await ctx.db
-      .query("dashboardAdmins")
-      .take(DASHBOARD_ADMIN_QUERY_LIMIT)).length;
+    const adminCount = (
+      await ctx.db.query("dashboardAdmins").take(DASHBOARD_ADMIN_QUERY_LIMIT)
+    ).length;
 
     return {
       githubEnabled,
@@ -148,7 +150,7 @@ export const getAuthSetupStatus = query({
       bootstrapKeyConfigured,
       strictAdminEmailConfigured,
       adminCount,
-      hasAnyAdmin: adminCount > 0,
+      hasAnyAdmin: adminCount > 1,
     };
   },
 });
@@ -178,11 +180,13 @@ export const listAuthUsersForBootstrap = query({
     });
 
     const items = Array.isArray(result?.items) ? result.items : [];
-    return items.map((item: { _id: string; email?: string; name?: string }) => ({
-      id: item._id,
-      email: item.email,
-      name: item.name,
-    }));
+    return items.map(
+      (item: { _id: string; email?: string; name?: string }) => ({
+        id: item._id,
+        email: item.email,
+        name: item.name,
+      }),
+    );
   },
 });
 
@@ -200,7 +204,9 @@ export const listDashboardAdmins = query({
   ),
   handler: async (ctx) => {
     await requireDashboardAdmin(ctx);
-    return await ctx.db.query("dashboardAdmins").take(DASHBOARD_ADMIN_QUERY_LIMIT);
+    return await ctx.db
+      .query("dashboardAdmins")
+      .take(DASHBOARD_ADMIN_QUERY_LIMIT);
   },
 });
 
@@ -220,7 +226,8 @@ export const grantDashboardAdmin = mutation({
 
     const requestedSubject = args.subject?.trim();
     const requestedEmail = normalizeEmail(args.email);
-    const subject = normalizeSubject(requestedSubject) ?? normalizeSubject(caller?.subject);
+    const subject =
+      normalizeSubject(requestedSubject) ?? normalizeSubject(caller?.subject);
     const email = requestedEmail ?? normalizeEmail(caller?.email ?? undefined);
 
     if (!subject && !email) {
@@ -342,9 +349,9 @@ export const revokeDashboardAdmin = mutation({
       return null;
     }
 
-    const adminCount = (await ctx.db
-      .query("dashboardAdmins")
-      .take(DASHBOARD_ADMIN_QUERY_LIMIT)).length;
+    const adminCount = (
+      await ctx.db.query("dashboardAdmins").take(DASHBOARD_ADMIN_QUERY_LIMIT)
+    ).length;
     if (adminCount <= 1) {
       throw new ConvexError("Cannot remove the last dashboard admin");
     }
@@ -353,4 +360,3 @@ export const revokeDashboardAdmin = mutation({
     return null;
   },
 });
-

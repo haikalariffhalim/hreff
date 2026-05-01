@@ -321,7 +321,7 @@ function updateSiteConfig(config: ForkConfig): void {
   }
 
   // Update showViewToggle if specified
-  if (config.showViewToggle !== undefined) {
+  if (config.showViewToggle) {
     content = content.replace(
       /showViewToggle: (?:true|false)/,
       `showViewToggle: ${config.showViewToggle}`,
@@ -422,13 +422,13 @@ function updateSiteConfig(config: ForkConfig): void {
       /type: ['"](?:default|page|post)['"],\s*\/\/ Options: "default" \(standard Home component\), "page" \(use a static page\), or "post" \(use a blog post\)/,
       `type: "${config.homepage.type}", // Options: "default" (standard Home component), "page" (use a static page), or "post" (use a blog post)`,
     );
-    if (config.homepage.slug !== undefined) {
+    if (config.homepage.slug) {
       content = content.replace(
         /slug: (?:undefined|['"].*?['"]),\s*\/\/ Required if type is "page" or "post" - the slug of the page\/post to use/,
         `slug: ${config.homepage.slug ? `"${config.homepage.slug}"` : "undefined"}, // Required if type is "page" or "post" - the slug of the page/post to use`,
       );
     }
-    if (config.homepage.originalHomeRoute !== undefined) {
+    if (config.homepage.originalHomeRoute) {
       content = content.replace(
         /originalHomeRoute: ['"].*?['"],\s*\/\/ Route to access the original homepage when custom homepage is set/,
         `originalHomeRoute: "${config.homepage.originalHomeRoute}", // Route to access the original homepage when custom homepage is set`,
@@ -464,37 +464,37 @@ function updateSiteConfig(config: ForkConfig): void {
 
   // Update socialFooter if specified
   if (config.socialFooter) {
-    if (config.socialFooter.enabled !== undefined) {
+    if (config.socialFooter.enabled) {
       content = content.replace(
         /socialFooter: \{[\s\S]*?enabled: (?:true|false),\s*\/\/ Global toggle for social footer/,
         `socialFooter: {\n    enabled: ${config.socialFooter.enabled}, // Global toggle for social footer`,
       );
     }
-    if (config.socialFooter.showOnHomepage !== undefined) {
+    if (config.socialFooter.showOnHomepage) {
       content = content.replace(
         /showOnHomepage: (?:true|false),\s*\/\/ Show social footer on homepage/,
         `showOnHomepage: ${config.socialFooter.showOnHomepage}, // Show social footer on homepage`,
       );
     }
-    if (config.socialFooter.showOnPosts !== undefined) {
+    if (config.socialFooter.showOnPosts) {
       content = content.replace(
         /showOnPosts: (?:true|false),\s*\/\/ Default: show social footer on blog posts/,
         `showOnPosts: ${config.socialFooter.showOnPosts}, // Default: show social footer on blog posts`,
       );
     }
-    if (config.socialFooter.showOnPages !== undefined) {
+    if (config.socialFooter.showOnPages) {
       content = content.replace(
         /showOnPages: (?:true|false),\s*\/\/ Default: show social footer on static pages/,
         `showOnPages: ${config.socialFooter.showOnPages}, // Default: show social footer on static pages`,
       );
     }
-    if (config.socialFooter.showOnBlogPage !== undefined) {
+    if (config.socialFooter.showOnBlogPage) {
       content = content.replace(
         /showOnBlogPage: (?:true|false),\s*\/\/ Show social footer on \/blog page/,
         `showOnBlogPage: ${config.socialFooter.showOnBlogPage}, // Show social footer on /blog page`,
       );
     }
-    if (config.socialFooter.showInHeader !== undefined) {
+    if (config.socialFooter.showInHeader) {
       content = content.replace(
         /showInHeader: (?:true|false),\s*\/\/ Show social icons in header/,
         `showInHeader: ${config.socialFooter.showInHeader}, // Show social icons in header`,
@@ -506,7 +506,7 @@ function updateSiteConfig(config: ForkConfig): void {
         `siteName: "${config.socialFooter.copyright.siteName}", // Update with your site/company name`,
       );
     }
-    if (config.socialFooter.copyright?.showYear !== undefined) {
+    if (config.socialFooter.copyright?.showYear) {
       content = content.replace(
         /showYear: (?:true|false),\s*\/\/ Auto-updates to current year/,
         `showYear: ${config.socialFooter.copyright.showYear}, // Auto-updates to current year`,
@@ -520,7 +520,7 @@ function updateSiteConfig(config: ForkConfig): void {
       /statsPage: \{[\s\S]*?enabled: (?:true|false),\s*\/\/ Global toggle for stats page/,
       `statsPage: {\n    enabled: ${config.statsPage.enabled}, // Global toggle for stats page`,
     );
-    if (config.statsPage.showInNav !== undefined) {
+    if (config.statsPage.showInNav) {
       content = content.replace(
         /showInNav: (?:true|false),\s*\/\/ Show link in navigation \(controlled via hardcodedNavItems\)/,
         `showInNav: ${config.statsPage.showInNav}, // Show link in navigation (controlled via hardcodedNavItems)`,
@@ -550,13 +550,13 @@ function updateSiteConfig(config: ForkConfig): void {
       /dashboard: \{[\s\S]*?enabled: (?:true|false),\s*\/\/ Global toggle for dashboard page/,
       `dashboard: {\n    enabled: ${config.dashboard.enabled}, // Global toggle for dashboard page`,
     );
-    if (config.dashboard.requireAuth !== undefined) {
+    if (config.dashboard.requireAuth) {
       content = content.replace(
         /requireAuth: (?:true|false),\s*\/\/ Require authenticated/,
         `requireAuth: ${config.dashboard.requireAuth}, // Require authenticated`,
       );
     }
-    if (config.dashboard.showInNav !== undefined) {
+    if (config.dashboard.showInNav) {
       content = content.replace(
         /showInNav: (?:true|false),\s*\/\/ Show dashboard entry in top navigation/,
         `showInNav: ${config.dashboard.showInNav}, // Show dashboard entry in top navigation`,
@@ -570,7 +570,7 @@ function updateSiteConfig(config: ForkConfig): void {
       /mcpServer: \{[\s\S]*?enabled: (?:true|false),\s*\/\/ Global toggle for MCP server/,
       `mcpServer: {\n    enabled: ${config.mcpServer.enabled}, // Global toggle for MCP server`,
     );
-    if (config.mcpServer.requireAuth !== undefined) {
+    if (config.mcpServer.requireAuth) {
       content = content.replace(
         /requireAuth: (?:true|false),\s*\/\/ Require API key for all requests/,
         `requireAuth: ${config.mcpServer.requireAuth}, // Require API key for all requests`,
@@ -604,13 +604,13 @@ function updateSiteConfig(config: ForkConfig): void {
 
   // Update aiChat if specified
   if (config.aiChat) {
-    if (config.aiChat.enabledOnWritePage !== undefined) {
+    if (config.aiChat.enabledOnWritePage) {
       content = content.replace(
         /enabledOnWritePage: (?:true|false)/,
         `enabledOnWritePage: ${config.aiChat.enabledOnWritePage}`,
       );
     }
-    if (config.aiChat.enabledOnContent !== undefined) {
+    if (config.aiChat.enabledOnContent) {
       content = content.replace(
         /enabledOnContent: (?:true|false)/,
         `enabledOnContent: ${config.aiChat.enabledOnContent}`,
@@ -663,17 +663,18 @@ function updateHomeTsx(config: ForkConfig): void {
   updateFile("src/pages/Home.tsx", [
     // Update intro paragraph GitHub link
     {
-      search: /href="https:\/\/github\.com\/waynesutton\/markdown-site"/g,
+      search: /href="https:\/\/github\.com\/haikalariffhalim\/markdown-site"/g,
       replace: `href="${githubRepoUrl}"`,
     },
     // Update footer "Created by" section
     {
-      search: /Created by{" "}\s*<a\s*href="https:\/\/x\.com\/waynesutton"/,
+      search:
+        /Created by{" "}\s*<a\s*href="https:\/\/x\.com\/haikalariffhalim"/,
       replace: `Created by{" "}\n          <a\n            href="${config.creator.twitter}"`,
     },
     {
       search:
-        /<a\s*href="https:\/\/x\.com\/waynesutton"\s*target="_blank"\s*rel="noopener noreferrer"\s*>\s*Wayne\s*<\/a>/,
+        /<a\s*href="https:\/\/x\.com\/haikalariffhalim"\s*target="_blank"\s*rel="noopener noreferrer"\s*>\s*Wayne\s*<\/a>/,
       replace: `<a
             href="${config.creator.twitter}"
             target="_blank"
@@ -684,17 +685,17 @@ function updateHomeTsx(config: ForkConfig): void {
     },
     // Update Twitter/X link
     {
-      search: /Follow on{" "}\s*<a\s*href="https:\/\/x\.com\/waynesutton"/,
+      search: /Follow on{" "}\s*<a\s*href="https:\/\/x\.com\/haikalariffhalim"/,
       replace: `Follow on{" "}\n          <a\n            href="${config.creator.twitter}"`,
     },
     // Update LinkedIn link
     {
-      search: /href="https:\/\/www\.linkedin\.com\/in\/waynesutton\/"/g,
+      search: /href="https:\/\/www\.linkedin\.com\/in\/haikalariffhalim\/"/g,
       replace: `href="${config.creator.linkedin}"`,
     },
     // Update GitHub profile link
     {
-      search: /href="https:\/\/github\.com\/waynesutton"\s*>/g,
+      search: /href="https:\/\/github\.com\/haikalariffhalim"\s*>/g,
       replace: `href="${config.creator.github}">`,
     },
   ]);
@@ -1213,10 +1214,10 @@ function main(): void {
   log("Configuration complete!");
   log("\nNext steps:");
   log("1. Review the changes with: git diff");
-  log("2. Run: npx convex dev (if not already running)");
-  log("3. Run: npm run sync (to sync content to development)");
-  log("4. Run: npm run dev (to start the dev server)");
-  log("5. Deploy when ready: npm run deploy");
+  log("2. Run: bunx convex dev (if not already running)");
+  log("3. Run: bun run sync (to sync content to development)");
+  log("4. Run: bun run dev (to start the dev server)");
+  log("5. Deploy when ready: bun run deploy");
 }
 
 main();

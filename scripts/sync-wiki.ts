@@ -43,9 +43,12 @@ function slugify(text: string): string {
 function inferPageType(tags?: string[]): PageType {
   if (!tags || tags.length === 0) return "overview";
   const tagStr = tags.join(" ").toLowerCase();
-  if (tagStr.includes("comparison") || tagStr.includes("vs")) return "comparison";
-  if (tagStr.includes("guide") || tagStr.includes("tutorial")) return "overview";
-  if (tagStr.includes("concept") || tagStr.includes("pattern")) return "concept";
+  if (tagStr.includes("comparison") || tagStr.includes("vs"))
+    return "comparison";
+  if (tagStr.includes("guide") || tagStr.includes("tutorial"))
+    return "overview";
+  if (tagStr.includes("concept") || tagStr.includes("pattern"))
+    return "concept";
   return "overview";
 }
 
@@ -57,8 +60,10 @@ function inferCategory(tags?: string[]): string {
 function extractBacklinks(content: string, allSlugs: Set<string>): string[] {
   const links: Set<string> = new Set();
   const linkPattern = /\[([^\]]+)\]\(\/([^)]+)\)/g;
-  let match;
-  while ((match = linkPattern.exec(content)) !== null) {
+
+  const match = linkPattern.exec(content);
+
+  while (match !== null) {
     const slug = match[2];
     if (allSlugs.has(slug)) {
       links.add(slug);
@@ -102,7 +107,9 @@ function readMarkdownFiles(dir: string, _source: "blog" | "pages"): WikiPage[] {
 async function main() {
   const convexUrl = process.env.VITE_CONVEX_URL || process.env.CONVEX_URL;
   if (!convexUrl) {
-    console.error("Missing VITE_CONVEX_URL or CONVEX_URL. Run npx convex dev first.");
+    console.error(
+      "Missing VITE_CONVEX_URL or CONVEX_URL. Run npx convex dev first.",
+    );
     process.exit(1);
   }
 
@@ -131,7 +138,9 @@ async function main() {
     page.backlinks = extractBacklinks(page.content, allSlugs);
   }
 
-  console.log(`  Found ${blogPages.length} blog posts, ${staticPages.length} pages`);
+  console.log(
+    `  Found ${blogPages.length} blog posts, ${staticPages.length} pages`,
+  );
   console.log(`  Total: ${allPages.length} wiki pages to sync\n`);
 
   const client = new ConvexHttpClient(convexUrl);
@@ -146,11 +155,13 @@ async function main() {
     const batchNum = Math.floor(i / BATCH_SIZE) + 1;
     const totalBatches = Math.ceil(allPages.length / BATCH_SIZE);
 
-    console.log(`  Syncing batch ${batchNum}/${totalBatches} (${batch.length} pages)...`);
+    console.log(
+      `  Syncing batch ${batchNum}/${totalBatches} (${batch.length} pages)...`,
+    );
 
     const result = await client.mutation(api.wiki.syncWikiPages, {
       pages: batch,
-      ...(kbId ? { kbId: kbId as any } : {}),
+      ...(kbId ? { kbId: undefined } : {}),
     });
 
     totalCreated += result.created;

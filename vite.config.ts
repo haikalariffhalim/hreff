@@ -5,7 +5,8 @@ import react from "@vitejs/plugin-react";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   // Convert Convex cloud URL to HTTP site URL
-  const convexUrl = env.VITE_CONVEX_URL || "";
+  const convexUrl =
+    env.VITE_CONVEX_URL || "https://third-bobcat-861.convex.cloud";
   const convexSiteUrl = convexUrl.replace(".cloud", ".site");
 
   return {

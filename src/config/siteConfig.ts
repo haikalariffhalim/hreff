@@ -712,10 +712,13 @@ export const siteConfig: SiteConfig = {
     socialLinks: [
       {
         platform: "github",
-        url: "https://github.com/waynesutton/markdown-site",
+        url: "https://github.com/haikalariffhalim/markdown-site",
       },
-      { platform: "twitter", url: "https://x.com/waynesutton" },
-      { platform: "linkedin", url: "https://www.linkedin.com/in/waynesutton/" },
+      { platform: "twitter", url: "https://x.com/haikel_areff" },
+      {
+        platform: "linkedin",
+        url: "https://www.linkedin.com/in/haikalariffhalim/",
+      },
       { platform: "discord", url: "https://www.convex.dev/community/" },
     ],
     copyright: {
@@ -866,8 +869,8 @@ export const siteConfig: SiteConfig = {
   // Set your Twitter handle for twitter:site meta tag
   // Leave empty if you don't want to include twitter:site
   twitter: {
-    site: "@waynesutton", // Your Twitter handle (e.g., "@yoursite")
-    creator: "@waynesutton", // Default creator handle
+    site: "@haikel_areff", // Your Twitter handle (e.g., "@yoursite")
+    creator: "haikalariffhalim", // Default creator handle
   },
 
   // Semantic search configuration

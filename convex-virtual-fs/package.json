@@ -23,19 +23,19 @@
     "dev": "run-p -r 'dev:*'",
     "dev:backend": "convex dev --typecheck-components",
     "dev:frontend": "cd example && vite --clearScreen false",
-    "dev:build": "chokidar 'tsconfig*.json' 'src/**/*.ts' -i '**/*.test.ts' -c 'npm run build:codegen' --initial",
-    "predev": "path-exists .env.local dist || (npm run build && convex dev --once)",
+    "dev:build": "chokidar 'tsconfig*.json' 'src/**/*.ts' -i '**/*.test.ts' -c 'bun run build:codegen' --initial",
+    "predev": "path-exists .env.local dist || (bun run build && convex dev --once)",
     "build": "tsc --project ./tsconfig.build.json",
-    "build:codegen": "npx convex codegen --component-dir ./src/component && npm run build",
-    "build:clean": "rm -rf dist *.tsbuildinfo && npm run build:codegen",
+    "build:codegen": "bunx convex codegen --component-dir ./src/component && bun run build",
+    "build:clean": "rm -rf dist *.tsbuildinfo && bun run build:codegen",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --typecheck",
     "test:watch": "vitest --typecheck --clearScreen false",
-    "preversion": "npm ci && npm run build:clean && npm run test && npm run typecheck",
-    "prepublishOnly": "npm whoami || npm login",
-    "alpha": "npm version prerelease --preid alpha && npm publish --tag alpha && git push --follow-tags",
-    "release": "npm version patch && npm publish && git push --follow-tags"
+    "preversion": "bun ci && bun run build:clean && bun run test && bun run typecheck",
+    "prepublishOnly": "bun whoami || bun login",
+    "alpha": "bun version prerelease --preid alpha && bun publish --tag alpha && git push --follow-tags",
+    "release": "bun version patch && bun publish && git push --follow-tags"
   },
   "files": [
     "dist",
@@ -67,11 +67,11 @@
     "convex": "^1.17.0"
   },
   "devDependencies": {
+    "@types/bun": "^1.3.13",
     "@types/node": "^22.0.0",
     "chokidar-cli": "3.0.0",
     "convex": "^1.17.0",
     "convex-test": "^0.0.35",
-    "npm-run-all2": "8.0.4",
     "path-exists-cli": "2.0.0",
     "typescript": "^5.7.0",
     "vitest": "^2.0.0"
