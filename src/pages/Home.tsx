@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import type React from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ConvexReactClient, useConvex, useQuery } from "convex/react";
+import { type ConvexReactClient, useConvex, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import { getConvexAuthClient } from "../utils/convexAuthClient";
 import ReactMarkdown from "react-markdown";
