@@ -82,6 +82,7 @@ export default function Layout({ children }: LayoutProps) {
   }, []);
 
   // Close mobile menu on route change
+  // biome-ignore lint/correctness/useExhaustiveDependencies:ok
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
@@ -237,6 +238,7 @@ export default function Layout({ children }: LayoutProps) {
           {/* Ask AI button (only if enabled) */}
           {siteConfig.askAI?.enabled && siteConfig.semanticSearch?.enabled && (
             <button
+              type="button"
               onClick={openAskAI}
               className="ask-ai-button"
               aria-label="Ask AI (⌘J)"
@@ -247,6 +249,7 @@ export default function Layout({ children }: LayoutProps) {
           )}
           {/* Search button with icon */}
           <button
+            type="button"
             onClick={openSearch}
             className="search-button"
             aria-label="Search (⌘K)"
@@ -314,6 +317,7 @@ export default function Layout({ children }: LayoutProps) {
           {/* Ask AI button (before search, only if enabled) */}
           {siteConfig.askAI?.enabled && siteConfig.semanticSearch?.enabled && (
             <button
+              type="button"
               onClick={openAskAI}
               className="ask-ai-button"
               aria-label="Ask AI (⌘J)"
@@ -324,6 +328,7 @@ export default function Layout({ children }: LayoutProps) {
           )}
           {/* Search button with icon */}
           <button
+            type="button"
             onClick={openSearch}
             className="search-button"
             aria-label="Search (⌘K)"

@@ -20,8 +20,8 @@ function compareFeaturedOrder(
   a: { featuredOrder?: number },
   b: { featuredOrder?: number },
 ): number {
-  const orderA = a.featuredOrder ?? undefined;
-  const orderB = b.featuredOrder ?? undefined;
+  const orderA = a.featuredOrder ?? 999;
+  const orderB = b.featuredOrder ?? 999;
   return orderA - orderB;
 }
 
@@ -29,8 +29,8 @@ function compareDocsOrder(
   a: { docsSectionOrder?: number; title: string },
   b: { docsSectionOrder?: number; title: string },
 ): number {
-  const orderA = a.docsSectionOrder ?? undefined;
-  const orderB = b.docsSectionOrder ?? undefined;
+  const orderA = a.docsSectionOrder ?? 999;
+  const orderB = b.docsSectionOrder ?? 999;
   if (orderA !== orderB) return orderA - orderB;
   return a.title.localeCompare(b.title);
 }
@@ -76,9 +76,9 @@ export const listAll = query({
     }),
   ),
   handler: async (ctx) => {
-    //await requireDashboardAdmin(ctx);
+    await requireDashboardAdmin(ctx);
 
-    const posts = await ctx.db.query("posts").take(10);
+    const posts = await ctx.db.query("posts").take(ADMIN_POST_QUERY_LIMIT);
 
     // Sort by date descending
     const sortedPosts = posts.sort((a, b) =>
@@ -202,12 +202,12 @@ export const getBlogFeaturedPosts = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_blogfeatured", (q) => q.eq("blogFeatured", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const publishedFeatured: typeof posts = [];
     for (const post of posts) {
       // Demo posts are never eligible for the blog featured section.
-      //if (post.source === "demo") continue;
+      if (post.source === "demo") continue;
       if (post.published && !post.unlisted) {
         publishedFeatured.push(post);
       }
@@ -249,7 +249,7 @@ export const getFeaturedPosts = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_featured", (q) => q.eq("featured", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const featuredPosts: typeof posts = [];
     for (const post of posts) {
@@ -481,7 +481,9 @@ export const syncPosts = internalMutation({
     const incomingSlugs = new Set(args.posts.map((p) => p.slug));
 
     // Get all existing posts
-    const existingPosts = await ctx.db.query("posts").take(10);
+    const existingPosts = await ctx.db
+      .query("posts")
+      .take(SYNC_POST_QUERY_LIMIT);
     const existingBySlug = new Map(existingPosts.map((p) => [p.slug, p]));
 
     // Upsert incoming posts
@@ -624,7 +626,7 @@ export const syncPostsPublic = mutation({
 
       if (existing) {
         // Skip dashboard-created and demo posts - don't overwrite them
-        if (existing.source === "dashboard") {
+        if (existing.source === "dashboard" || existing.source === "demo") {
           skipped++;
           continue;
         }
@@ -694,7 +696,8 @@ export const syncPostsPublic = mutation({
     for (const existing of existingPosts) {
       if (
         !incomingSlugs.has(existing.slug) &&
-        existing.source !== "dashboard"
+        existing.source !== "dashboard" &&
+        existing.source !== "demo"
       ) {
         await ctx.db.delete(existing._id);
         deleted++;
@@ -764,7 +767,7 @@ export const getAllTags = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     // Count occurrences of each tag
     const tagCounts = new Map<string, number>();
@@ -816,7 +819,7 @@ export const getPostsByTag = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const filteredPosts: typeof posts = [];
     for (const post of posts) {
@@ -891,7 +894,7 @@ export const getRelatedPosts = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const relatedPosts = [];
     for (const post of posts) {
@@ -941,7 +944,7 @@ export const getAllAuthors = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     // Count posts per author
     const authorCounts = new Map<string, number>();
@@ -998,7 +1001,7 @@ export const getPostsByAuthor = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const filteredPosts: typeof posts = [];
     for (const post of posts) {
@@ -1056,7 +1059,7 @@ export const getDocsPosts = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_docssection", (q) => q.eq("docsSection", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const publishedDocs: typeof posts = [];
     for (const post of posts) {
@@ -1111,7 +1114,7 @@ export const getDocsLandingPost = query({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_docssection", (q) => q.eq("docsSection", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     let landing: (typeof posts)[number] | undefined;
     for (const post of posts) {
@@ -1170,7 +1173,7 @@ export const getAllPostsInternal = internalQuery({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const listedPosts: typeof posts = [];
     for (const post of posts) {
@@ -1265,7 +1268,7 @@ export const getAllTagsInternal = internalQuery({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const tagCounts = new Map<string, number>();
     for (const post of posts) {
@@ -1307,7 +1310,7 @@ export const getAllPostsWithContentInternal = internalQuery({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const listedPosts: typeof posts = [];
     for (const post of posts) {
@@ -1342,7 +1345,7 @@ export const getAllAuthorsInternal = internalQuery({
     const posts = await ctx.db
       .query("posts")
       .withIndex("by_published", (q) => q.eq("published", true))
-      .take(10);
+      .take(PUBLIC_POST_QUERY_LIMIT);
 
     const authorCounts = new Map<string, number>();
     for (const post of posts) {
