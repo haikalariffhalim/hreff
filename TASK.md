@@ -489,7 +489,7 @@ Session updates complete on 2026-02-16.
 - **@robelest/convex-auth integration fully working** (2026-02-16)
   - Auth client properly initialized in `ConvexAuthWrapper` component
   - Email lookup from auth component fixes admin verification (JWT only has subject, not email)
-  - GitHub OAuth flow tested and working with `wayne@convex.dev`
+  - GitHub OAuth flow tested and working with
   - Dashboard accessible to admins, non-admins redirected with notice
   - Sign out working correctly in convex-auth mode
   - Documentation created: `prds/adding-robel-auth.md` with full migration guide

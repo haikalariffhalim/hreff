@@ -5,7 +5,7 @@ Project instructions for Claude Code.
 ## Project context
 
 <!-- Auto-updated by sync:discovery -->
-<!-- Site: markdown sync | Posts: 24 | Pages: 4 | Updated: 2026-04-27T05:31:00.366Z -->
+<!-- Site: markdown sync | Posts: 24 | Pages: 4 | Updated: 2026-04-27T06:32:41.464Z -->
 
 Markdown sync framework. Write markdown in `content/`, run sync commands, content appears instantly via Convex real-time database. Built for developers and AI agents.
 

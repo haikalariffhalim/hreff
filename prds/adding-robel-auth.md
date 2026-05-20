@@ -34,10 +34,7 @@ const email = user?.email?.toLowerCase().trim();
 
 ```typescript
 function ConvexAuthWrapper({ convex, children }) {
-  const authClient = useMemo(
-    () => createConvexAuthClient({ convex }),
-    [convex],
-  );
+  const authClient = useMemo(() => createConvexAuthClient({ convex }), [convex]);
   // Wait for initial auth state before rendering
   useEffect(() => {
     const unsubscribe = authClient.onChange((state) => {
@@ -51,9 +48,10 @@ function ConvexAuthWrapper({ convex, children }) {
 
 ### Problem 2: Identity returned without email
 
-**Symptom**: `isCurrentUserDashboardAdmin` returned `false` even though `wayne@convex.dev` was in `dashboardAdmins` table.
+**Symptom**: `isCurrentUserDashboardAdmin` returned `false` even though was in `dashboardAdmins` table.
 
 **Log output**:
+
 ```
 Identity: {"subject":"kn702tg193e229aqs97gs4v7j981abgq|k97a5a83dasthdfre6g0fbsa8d81agcy"}
 // Note: email is missing!
@@ -97,6 +95,7 @@ function subjectCandidates(subject: string): Array<string> {
 **Root Cause**: GitHub OAuth app callback URL must exactly match Convex site URL.
 
 **Solution**: Set callback URL in GitHub OAuth app to:
+
 ```
 https://<deployment>.convex.site/api/auth/callback/github
 ```
@@ -171,11 +170,13 @@ When a user signs in with GitHub but is not in the `dashboardAdmins` table:
 3. **Navigation**: Dashboard link is hidden for non-admins (configurable via `siteConfig.dashboard.showInNav`)
 
 Non-admin users can still:
+
 - Browse all public content (posts, pages, blog)
 - Use search functionality
 - View stats page (if enabled)
 
 They cannot:
+
 - Access `/dashboard`
 - Modify any content
 - View admin-only sections
@@ -184,17 +185,18 @@ They cannot:
 
 ## Environment Variables Required
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `JWT_PRIVATE_KEY` | Yes | RS256 private key for signing JWTs |
-| `JWKS` | Yes | JSON Web Key Set for token verification |
-| `AUTH_GITHUB_ID` | Yes (for GitHub) | GitHub OAuth App Client ID |
-| `AUTH_GITHUB_SECRET` | Yes (for GitHub) | GitHub OAuth App Client Secret |
-| `SITE_URL` | Yes | Frontend URL (e.g., `http://localhost:5174`) |
-| `DASHBOARD_ADMIN_BOOTSTRAP_KEY` | Recommended | Secret key for bootstrapping first admin |
-| `DASHBOARD_PRIMARY_ADMIN_EMAIL` | Optional | Strict email gate (extra security) |
+| Variable                        | Required         | Description                                  |
+| ------------------------------- | ---------------- | -------------------------------------------- |
+| `JWT_PRIVATE_KEY`               | Yes              | RS256 private key for signing JWTs           |
+| `JWKS`                          | Yes              | JSON Web Key Set for token verification      |
+| `AUTH_GITHUB_ID`                | Yes (for GitHub) | GitHub OAuth App Client ID                   |
+| `AUTH_GITHUB_SECRET`            | Yes (for GitHub) | GitHub OAuth App Client Secret               |
+| `SITE_URL`                      | Yes              | Frontend URL (e.g., `http://localhost:5174`) |
+| `DASHBOARD_ADMIN_BOOTSTRAP_KEY` | Recommended      | Secret key for bootstrapping first admin     |
+| `DASHBOARD_PRIMARY_ADMIN_EMAIL` | Optional         | Strict email gate (extra security)           |
 
 System variables (auto-provided by Convex):
+
 - `CONVEX_SITE_URL`: HTTP actions URL (e.g., `https://xxx.convex.site`)
 
 ---
@@ -231,15 +233,15 @@ Legacy WorkOS mode (`siteConfig.auth.mode: "workos"`) remains fully functional f
 
 ## Key Files Modified
 
-| File | Changes |
-|------|---------|
-| `src/AppWithWorkOS.tsx` | Added `ConvexAuthWrapper` for proper auth client initialization |
+| File                      | Changes                                                           |
+| ------------------------- | ----------------------------------------------------------------- |
+| `src/AppWithWorkOS.tsx`   | Added `ConvexAuthWrapper` for proper auth client initialization   |
 | `convex/dashboardAuth.ts` | Added email lookup from auth component, improved subject matching |
-| `convex/authAdmin.ts` | Added debug queries, improved admin management functions |
-| `convex/auth.ts` | GitHub OAuth with email fetching via profile callback |
-| `convex/auth.config.ts` | JWT provider for both convex-auth and WorkOS |
-| `src/pages/Dashboard.tsx` | Fixed sign-out, improved login UI, auth mode handling |
-| `src/pages/Home.tsx` | Non-admin notice banner |
+| `convex/authAdmin.ts`     | Added debug queries, improved admin management functions          |
+| `convex/auth.ts`          | GitHub OAuth with email fetching via profile callback             |
+| `convex/auth.config.ts`   | JWT provider for both convex-auth and WorkOS                      |
+| `src/pages/Dashboard.tsx` | Fixed sign-out, improved login UI, auth mode handling             |
+| `src/pages/Home.tsx`      | Non-admin notice banner                                           |
 
 ---
 
