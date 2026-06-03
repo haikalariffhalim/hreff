@@ -288,6 +288,7 @@ export default function Write() {
   }, [font]);
 
   // Prevent scroll when switching to AI chat mode
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ok
   useEffect(() => {
     // Lock scroll position to prevent jump when AI chat mounts
     window.scrollTo(0, 0);
@@ -432,6 +433,7 @@ export default function Write() {
             <span>Home</span>
           </Link>
           <button
+            type="button"
             className="write-sidebar-toggle"
             onClick={toggleSidebar}
             title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -444,6 +446,7 @@ export default function Write() {
           <div className="write-nav-section">
             <span className="write-nav-label">Content Type</span>
             <button
+              type="button"
               onClick={() => handleTypeChange("post")}
               className={`write-nav-item ${contentType === "post" ? "active" : ""}`}
             >
@@ -454,6 +457,7 @@ export default function Write() {
               <span>Blog Post</span>
             </button>
             <button
+              type="button"
               onClick={() => handleTypeChange("page")}
               className={`write-nav-item ${contentType === "page" ? "active" : ""}`}
             >
@@ -495,15 +499,27 @@ export default function Write() {
                 <span>{isAIChatMode ? "Text Editor" : "Agent"}</span>
               </button>
             )}
-            <button onClick={handleClear} className="write-nav-item">
+            <button
+              type="button"
+              onClick={handleClear}
+              className="write-nav-item"
+            >
               <Trash size={18} />
               <span>Clear</span>
             </button>
-            <button onClick={toggleTheme} className="write-nav-item">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="write-nav-item"
+            >
               {getThemeIcon(theme)}
               <span>Theme</span>
             </button>
-            <button onClick={toggleFont} className="write-nav-item">
+            <button
+              type="button"
+              onClick={toggleFont}
+              className="write-nav-item"
+            >
               <TextAa size={18} />
               <span>
                 {font === "serif"
@@ -538,6 +554,7 @@ export default function Write() {
           <div className="write-header-actions">
             {!isAIChatMode && (
               <button
+                type="button"
                 onClick={handleCopy}
                 className={`write-copy-btn ${copied ? "copied" : ""}`}
               >
@@ -555,6 +572,7 @@ export default function Write() {
               </button>
             )}
             <button
+              type="button"
               onClick={toggleFocusMode}
               className={`write-focus-btn ${focusMode ? "active" : ""}`}
               title={focusMode ? "Exit focus mode (Esc)" : "Enter focus mode"}
@@ -613,6 +631,7 @@ export default function Write() {
         <div className="write-sidebar-header">
           <span className="write-sidebar-title">Frontmatter</span>
           <button
+            type="button"
             onClick={toggleFrontmatter}
             className="write-sidebar-toggle"
             title={frontmatterCollapsed ? "Expand" : "Collapse"}
@@ -638,6 +657,7 @@ export default function Write() {
                   <span className="write-field-example">{field.example}</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => handleCopyField(field.name, field.example)}
                   className={`write-field-copy ${copiedField === field.name ? "copied" : ""}`}
                   title={`Copy ${field.name}`}

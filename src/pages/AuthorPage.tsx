@@ -54,10 +54,10 @@ export default function AuthorPage() {
     if (authorInfo) {
       document.title = `Posts by ${authorInfo.name} | markdown sync framework`;
     } else if (decodedSlug) {
-      document.title = `Author | markdown sync framework`;
+      document.title = `Author | hreff`;
     }
     return () => {
-      document.title = "markdown sync framework";
+      document.title = "hreff";
     };
   }, [authorInfo, decodedSlug]);
 

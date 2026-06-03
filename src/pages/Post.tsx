@@ -13,7 +13,13 @@ import ContactForm from "../components/ContactForm";
 import { extractHeadings } from "../utils/extractHeadings";
 import { useSidebar } from "../context/SidebarContext";
 import { format, parseISO } from "date-fns";
-import { ArrowLeft, Link as LinkIcon, Rss, Tag, Presentation } from "lucide-react";
+import {
+  ArrowLeft,
+  Link as LinkIcon,
+  Rss,
+  Tag,
+  Presentation,
+} from "lucide-react";
 import { XLogo, LinkedinLogo } from "@phosphor-icons/react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import SlidePresentation from "../components/SlidePresentation";
@@ -23,7 +29,7 @@ import siteConfig from "../config/siteConfig";
 const RELATED_POSTS_VIEW_MODE_KEY = "related-posts-view-mode";
 
 // Site configuration - update these for your site (or run npm run configure)
-const SITE_URL = "https://hreff.dev";
+const SITE_URL = "http://localhost:5173";
 const SITE_NAME = "hreff.dev";
 const DEFAULT_OG_IMAGE = "/images/og-default.svg";
 
@@ -74,7 +80,8 @@ export default function Post({
 
   // Use cached data while loading new docs content (stale-while-revalidate)
   // This prevents the blank flash when navigating between docs pages
-  const useCache = isDocsContent && isLoading && lastDocsContentRef.current !== null;
+  const useCache =
+    isDocsContent && isLoading && lastDocsContentRef.current !== null;
   const page = useCache ? lastDocsContentRef.current!.page : pageQuery;
   const post = useCache ? lastDocsContentRef.current!.post : postQuery;
 
@@ -93,9 +100,9 @@ export default function Post({
   const [showSlides, setShowSlides] = useState(false);
 
   // State for related posts view mode toggle (list or thumbnails)
-  const [relatedPostsViewMode, setRelatedPostsViewMode] = useState<"list" | "thumbnails">(
-    siteConfig.relatedPosts?.defaultViewMode ?? "thumbnails",
-  );
+  const [relatedPostsViewMode, setRelatedPostsViewMode] = useState<
+    "list" | "thumbnails"
+  >(siteConfig.relatedPosts?.defaultViewMode ?? "thumbnails");
 
   // Load saved related posts view mode preference from localStorage
   useEffect(() => {
@@ -255,9 +262,14 @@ export default function Post({
     updateMeta('meta[name="twitter:card"]', "content", "summary_large_image");
 
     // Update twitter:site and twitter:creator if configured
-    const postAuthorTwitter = (post as { authorTwitter?: string }).authorTwitter;
+    const postAuthorTwitter = (post as { authorTwitter?: string })
+      .authorTwitter;
     if (siteConfig.twitter?.site) {
-      updateMeta('meta[name="twitter:site"]', "content", siteConfig.twitter.site);
+      updateMeta(
+        'meta[name="twitter:site"]',
+        "content",
+        siteConfig.twitter.site,
+      );
     }
     if (siteConfig.twitter?.creator || postAuthorTwitter) {
       updateMeta(
@@ -352,10 +364,18 @@ export default function Post({
 
     // Update twitter:site and twitter:creator if configured
     if (siteConfig.twitter?.site) {
-      updateMeta('meta[name="twitter:site"]', "content", siteConfig.twitter.site);
+      updateMeta(
+        'meta[name="twitter:site"]',
+        "content",
+        siteConfig.twitter.site,
+      );
     }
     if (siteConfig.twitter?.creator) {
-      updateMeta('meta[name="twitter:creator"]', "content", siteConfig.twitter.creator);
+      updateMeta(
+        'meta[name="twitter:creator"]',
+        "content",
+        siteConfig.twitter.creator,
+      );
     }
 
     // Update canonical URL
@@ -487,7 +507,11 @@ export default function Post({
         >
           {/* Hide back-button when sidebars are enabled or when used as homepage */}
           {!hasAnySidebar && !isHomepage && (
-            <button onClick={() => navigate("/")} className="back-button">
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="back-button"
+            >
               <ArrowLeft size={16} />
               <span>Back</span>
             </button>
@@ -530,6 +554,7 @@ export default function Post({
                   <div className="post-header-actions">
                     {page.slides && (
                       <button
+                        type="button"
                         className="slide-present-btn"
                         onClick={() => setShowSlides(true)}
                       >
@@ -549,6 +574,7 @@ export default function Post({
               </div>
               {page.slides && !hasAnySidebar && (
                 <button
+                  type="button"
                   className="slide-present-btn"
                   onClick={() => setShowSlides(true)}
                   style={{ marginTop: "8px" }}
@@ -700,6 +726,7 @@ export default function Post({
           <div className="docs-article-actions">
             {post.slides && (
               <button
+                type="button"
                 className="slide-present-btn"
                 onClick={() => setShowSlides(true)}
               >
@@ -773,7 +800,11 @@ export default function Post({
       >
         {/* Hide back-button when sidebars are enabled or when used as homepage */}
         {!hasAnySidebar && !isHomepage && (
-          <button onClick={() => navigate("/")} className="back-button">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="back-button"
+          >
             <ArrowLeft size={16} />
             <span>Back</span>
           </button>
@@ -819,6 +850,7 @@ export default function Post({
                 <div className="post-header-actions">
                   {post.slides && (
                     <button
+                      type="button"
                       className="slide-present-btn"
                       onClick={() => setShowSlides(true)}
                     >
@@ -874,6 +906,7 @@ export default function Post({
                 <>
                   <span className="post-meta-separator">·</span>
                   <button
+                    type="button"
                     className="slide-present-btn"
                     onClick={() => setShowSlides(true)}
                   >
@@ -901,8 +934,9 @@ export default function Post({
           <footer className="post-footer">
             <div className="post-share">
               <h3 className="post-share-title">Share this post</h3>
-            
+
               <button
+                type="button"
                 onClick={handleCopyLink}
                 className="share-button"
                 aria-label="Copy link"
@@ -911,6 +945,7 @@ export default function Post({
                 <span>{copied ? "Copied!" : "Copy link"}</span>
               </button>
               <button
+                type="button"
                 onClick={handleShareTwitter}
                 className="share-button"
                 aria-label="Share on X"
@@ -919,6 +954,7 @@ export default function Post({
                 <span>Post</span>
               </button>
               <button
+                type="button"
                 onClick={handleShareLinkedIn}
                 className="share-button"
                 aria-label="Share on LinkedIn"
@@ -960,6 +996,7 @@ export default function Post({
                   <h3 className="related-posts-title">Related Posts</h3>
                   {siteConfig.relatedPosts?.showViewToggle !== false && (
                     <button
+                      type="button"
                       className="view-toggle-button"
                       onClick={toggleRelatedPostsViewMode}
                       aria-label={`Switch to ${relatedPostsViewMode === "list" ? "thumbnail" : "list"} view`}
@@ -975,6 +1012,7 @@ export default function Post({
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
+                          <title>svg</title>
                           <line x1="8" y1="6" x2="21" y2="6" />
                           <line x1="8" y1="12" x2="21" y2="12" />
                           <line x1="8" y1="18" x2="21" y2="18" />
@@ -993,6 +1031,7 @@ export default function Post({
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
+                          <title>svg</title>
                           <rect x="3" y="3" width="7" height="7" />
                           <rect x="14" y="3" width="7" height="7" />
                           <rect x="3" y="14" width="7" height="7" />
@@ -1045,7 +1084,10 @@ export default function Post({
                             )}
                             {relatedPost.date && (
                               <span className="related-post-thumbnail-date">
-                                {format(parseISO(relatedPost.date), "MMM d, yyyy")}
+                                {format(
+                                  parseISO(relatedPost.date),
+                                  "MMM d, yyyy",
+                                )}
                               </span>
                             )}
                           </div>

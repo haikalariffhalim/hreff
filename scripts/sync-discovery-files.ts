@@ -23,6 +23,13 @@ import dotenv from "dotenv";
 
 // Load environment variables based on SYNC_ENV
 const isProduction = process.env.SYNC_ENV === "production";
+const isDev = process.env.SYNC_ENV === "development";
+
+if (isDev) {
+  dotenv.config({ path: ".env.local" });
+  console.log("Syncing discovery files for DEVELOPMENT...\n");
+}
+dotenv.config();
 
 if (isProduction) {
   dotenv.config({ path: ".env.production.local" });

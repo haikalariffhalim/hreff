@@ -64,7 +64,11 @@ export default function TagPage() {
     return (
       <div className="tag-page">
         <nav className="post-nav">
-          <button onClick={() => navigate(-1)} className="back-button">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="back-button"
+          >
             <ArrowLeft size={16} />
             <span>Back</span>
           </button>
@@ -87,7 +91,11 @@ export default function TagPage() {
     <div className="tag-page">
       {/* Navigation with back button */}
       <nav className="post-nav">
-        <button onClick={() => navigate(-1)} className="back-button">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          className="back-button"
+        >
           <ArrowLeft size={16} />
           <span>Back</span>
         </button>
@@ -102,12 +110,15 @@ export default function TagPage() {
               <h1 className="tag-title">{decodedTag}</h1>
             </div>
             <p className="tag-description">
-              {tagInfo ? `${tagInfo.count} post${tagInfo.count !== 1 ? "s" : ""}` : "Loading..."}
+              {tagInfo
+                ? `${tagInfo.count} post${tagInfo.count !== 1 ? "s" : ""}`
+                : "Loading..."}
             </p>
           </div>
           {/* View toggle button */}
           {posts !== undefined && posts.length > 0 && (
             <button
+              type="button"
               className="view-toggle-button"
               onClick={toggleViewMode}
               aria-label={`Switch to ${viewMode === "list" ? "card" : "list"} view`}
@@ -123,6 +134,7 @@ export default function TagPage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
+                  <title>svg</title>
                   <rect x="3" y="3" width="7" height="7" />
                   <rect x="14" y="3" width="7" height="7" />
                   <rect x="3" y="14" width="7" height="7" />
@@ -139,6 +151,7 @@ export default function TagPage() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
+                  <title>svg</title>
                   <line x1="8" y1="6" x2="21" y2="6" />
                   <line x1="8" y1="12" x2="21" y2="12" />
                   <line x1="8" y1="18" x2="21" y2="18" />
@@ -161,4 +174,3 @@ export default function TagPage() {
     </div>
   );
 }
-

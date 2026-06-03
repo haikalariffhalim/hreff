@@ -4,7 +4,10 @@ import path from "path";
 import dotenv from "dotenv";
 
 const isProd = process.argv.includes("--prod");
+const isDev = process.argv.includes("--dev");
+
 const envFile = isProd ? ".env.production.local" : ".env.local";
+
 const envPath = path.join(process.cwd(), envFile);
 
 if (fs.existsSync(envPath)) {
@@ -67,7 +70,8 @@ for (const endpoint of endpoints) {
     }
   } catch (error) {
     hasFailure = true;
-    const message = error instanceof Error ? error.message : "Unknown request error";
+    const message =
+      error instanceof Error ? error.message : "Unknown request error";
     console.log(`FAILED   ERR  ${endpoint.path.padEnd(14)} ${message}`);
   }
 }

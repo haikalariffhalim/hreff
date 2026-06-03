@@ -790,7 +790,7 @@ export const siteConfig: SiteConfig = {
   // WARNING: When requireAuth is false, anyone can access the dashboard
   dashboard: {
     enabled: true,
-    requireAuth: true,
+    requireAuth: false,
     showInNav: true,
   },
 

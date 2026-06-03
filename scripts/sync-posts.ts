@@ -8,6 +8,13 @@ import { siteConfig } from "../src/config/siteConfig";
 
 // Load environment variables based on SYNC_ENV
 const isProduction = process.env.SYNC_ENV === "production";
+const isDev = process.env.SYNC_ENV === "development";
+
+if (isDev) {
+  dotenv.config({ path: ".env.local" });
+  console.log("Syncing discovery files for DEVELOPMENT...\n");
+}
+dotenv.config();
 
 if (isProduction) {
   // Production: load .env.production.local first
@@ -385,13 +392,15 @@ async function syncPosts() {
 
   // Generate embeddings for semantic search (if enabled in siteConfig and OPENAI_API_KEY is configured)
   if (siteConfig.semanticSearch?.enabled === false) {
-    console.log("\nSkipping embedding generation (semantic search disabled in siteConfig)");
+    console.log(
+      "\nSkipping embedding generation (semantic search disabled in siteConfig)",
+    );
   } else {
     console.log("\nGenerating embeddings for semantic search...");
     try {
       const embeddingResult = await client.mutation(
         api.embeddingsAdmin.generateMissingEmbeddings,
-        {}
+        {},
       );
       if (embeddingResult.skipped) {
         console.log("  Skipped: OPENAI_API_KEY not configured");

@@ -39,7 +39,9 @@ export default function Stats() {
   const navigate = useNavigate();
 
   // Round to 60-second intervals so the Convex subscription stays stable
-  const [tick, setTick] = useState(() => Math.floor(Date.now() / TICK_INTERVAL_MS));
+  const [tick, setTick] = useState(() =>
+    Math.floor(Date.now() / TICK_INTERVAL_MS),
+  );
   useEffect(() => {
     const id = setInterval(
       () => setTick(Math.floor(Date.now() / TICK_INTERVAL_MS)),
@@ -54,7 +56,7 @@ export default function Stats() {
 
   // Fetch GitHub stars on mount
   useEffect(() => {
-    fetch("https://api.github.com/repos/waynesutton/markdown-site")
+    fetch("https://api.github.com/repos/haikalariffhalim/hreff")
       .then((res) => res.json())
       .then((data) => setGithubStars(data.stargazers_count))
       .catch(() => setGithubStars(null));
@@ -170,7 +172,11 @@ export default function Stats() {
     <div className="stats-page-wide">
       {/* Header with back button */}
       <nav className="stats-nav-wide">
-        <button onClick={() => navigate("/")} className="back-button">
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          className="back-button"
+        >
           <ArrowLeft size={16} />
           <span>Back</span>
         </button>
@@ -242,7 +248,10 @@ export default function Stats() {
           <h2 className="stats-section-title-wide">
             Top Pages by Views
             {stats.totalPaths > stats.pageStats.length && (
-              <span className="stats-section-subtitle"> (showing {stats.pageStats.length} of {stats.totalPaths})</span>
+              <span className="stats-section-subtitle">
+                {" "}
+                (showing {stats.pageStats.length} of {stats.totalPaths})
+              </span>
             )}
           </h2>
           <div className="stats-list-wide">

@@ -1024,7 +1024,11 @@ function LoginPrompt() {
       <div className="dashboard-auth-card">
         <h1>Markdown Sync Dashboard</h1>
         <p>You need to sign in to access the dashboard.</p>
-        <button onClick={() => signIn()} className="dashboard-sign-in-button">
+        <button
+          type="button"
+          onClick={() => signIn()}
+          className="dashboard-sign-in-button"
+        >
           Sign In
         </button>
         <p style={{ marginTop: "1rem" }}>
@@ -1082,6 +1086,7 @@ function DemoSignInButton() {
         </div>
       </div>
       <button
+        type="button"
         className="dashboard-signout-btn"
         onClick={() => {
           void handleGithubSignIn();
@@ -2109,6 +2114,7 @@ function DashboardContent({ isDemo = false }: { isDemo?: boolean } = {}) {
               <span className="dashboard-nav-label">{section.label}</span>
               {section.items.map((item) => (
                 <button
+                  type="button"
                   key={item.id}
                   className={`dashboard-nav-item ${activeSection === item.id ? "active" : ""}`}
                   onClick={() => {
@@ -2152,6 +2158,7 @@ function DashboardContent({ isDemo = false }: { isDemo?: boolean } = {}) {
                 </div>
               </div>
               <button
+                type="button"
                 className="dashboard-signout-btn"
                 onClick={() => {
                   void handleDashboardSignOut();
@@ -2213,6 +2220,7 @@ function DashboardContent({ isDemo = false }: { isDemo?: boolean } = {}) {
             {!isDemo && (
               <>
                 <button
+                  type="button"
                   className={`dashboard-sync-btn dev ${syncRunning === "sync:all" ? "running" : ""}`}
                   title={
                     syncServerAvailable
@@ -2241,6 +2249,7 @@ function DashboardContent({ isDemo = false }: { isDemo?: boolean } = {}) {
                   </span>
                 </button>
                 <button
+                  type="button"
                   className={`dashboard-sync-btn prod ${syncRunning === "sync:all:prod" ? "running" : ""}`}
                   title={
                     syncServerAvailable
@@ -2275,6 +2284,7 @@ function DashboardContent({ isDemo = false }: { isDemo?: boolean } = {}) {
               </>
             )}
             <button
+              type="button"
               className="dashboard-theme-btn"
               onClick={toggleTheme}
               title={`Theme: ${theme}`}
@@ -2286,6 +2296,7 @@ function DashboardContent({ isDemo = false }: { isDemo?: boolean } = {}) {
               )}
             </button>
             <button
+              type="button"
               className="dashboard-font-btn"
               onClick={toggleFont}
               title={`Font: ${fontFamily}`}
@@ -2579,18 +2590,21 @@ function PostsListView({
       <div className="dashboard-list-header">
         <div className="dashboard-filter-tabs">
           <button
+            type="button"
             className={`dashboard-filter-tab ${filter === "all" ? "active" : ""}`}
             onClick={() => handleFilterChange("all")}
           >
             All ({posts.length})
           </button>
           <button
+            type="button"
             className={`dashboard-filter-tab ${filter === "published" ? "active" : ""}`}
             onClick={() => handleFilterChange("published")}
           >
             Published ({posts.filter((p) => p.published).length})
           </button>
           <button
+            type="button"
             className={`dashboard-filter-tab ${filter === "draft" ? "active" : ""}`}
             onClick={() => handleFilterChange("draft")}
           >
@@ -2680,6 +2694,7 @@ function PostsListView({
                 {((!isDemo && post.source === "dashboard") ||
                   (isDemo && post.source === "demo")) && (
                   <button
+                    type="button"
                     className="action-btn delete"
                     onClick={() => onDelete(post as ContentItem)}
                     title="Delete"
@@ -2697,6 +2712,7 @@ function PostsListView({
       {filteredPosts.length > itemsPerPage && (
         <div className="dashboard-pagination">
           <button
+            type="button"
             onClick={handleFirstPage}
             disabled={currentPage === 0}
             className="dashboard-pagination-btn"
@@ -2705,6 +2721,7 @@ function PostsListView({
             First
           </button>
           <button
+            type="button"
             onClick={handleNextPage}
             disabled={!hasNextPage}
             className="dashboard-pagination-btn"
@@ -2783,18 +2800,21 @@ function PagesListView({
       <div className="dashboard-list-header">
         <div className="dashboard-filter-tabs">
           <button
+            type="button"
             className={`dashboard-filter-tab ${filter === "all" ? "active" : ""}`}
             onClick={() => handleFilterChange("all")}
           >
             All ({pages.length})
           </button>
           <button
+            type="button"
             className={`dashboard-filter-tab ${filter === "published" ? "active" : ""}`}
             onClick={() => handleFilterChange("published")}
           >
             Published ({pages.filter((p) => p.published).length})
           </button>
           <button
+            type="button"
             className={`dashboard-filter-tab ${filter === "draft" ? "active" : ""}`}
             onClick={() => handleFilterChange("draft")}
           >
@@ -2863,6 +2883,7 @@ function PagesListView({
               <div className="col-actions">
                 {(!isDemo || page.source === "demo") && (
                   <button
+                    type="button"
                     className="action-btn edit"
                     onClick={() => onEdit(page as ContentItem)}
                     title="Edit"
@@ -2881,6 +2902,7 @@ function PagesListView({
                 {((!isDemo && page.source === "dashboard") ||
                   (isDemo && page.source === "demo")) && (
                   <button
+                    type="button"
                     className="action-btn delete"
                     onClick={() => onDelete(page as ContentItem)}
                     title="Delete"
@@ -2898,6 +2920,7 @@ function PagesListView({
       {filteredPages.length > itemsPerPage && (
         <div className="dashboard-pagination">
           <button
+            type="button"
             onClick={handleFirstPage}
             disabled={currentPage === 0}
             className="dashboard-pagination-btn"
@@ -2906,6 +2929,7 @@ function PagesListView({
             First
           </button>
           <button
+            type="button"
             onClick={handleNextPage}
             disabled={!hasNextPage}
             className="dashboard-pagination-btn"
@@ -3016,24 +3040,27 @@ function EditorView({
   return (
     <div className="dashboard-editor">
       <div className="dashboard-editor-toolbar">
-        <button className="dashboard-back-btn" onClick={onBack}>
+        <button type="button" className="dashboard-back-btn" onClick={onBack}>
           <ArrowLeft size={16} />
           <span>Back to {type === "post" ? "Posts" : "Pages"}</span>
         </button>
         <div className="dashboard-editor-actions">
           <button
+            type="button"
             className={`dashboard-view-toggle ${!showPreview ? "active" : ""}`}
             onClick={() => setShowPreview(false)}
           >
             Markdown
           </button>
           <button
+            type="button"
             className={`dashboard-view-toggle ${showPreview ? "active" : ""}`}
             onClick={() => setShowPreview(true)}
           >
             Preview
           </button>
           <button
+            type="button"
             className="dashboard-action-btn"
             onClick={handleCopy}
             title="Copy Markdown"
@@ -3043,6 +3070,7 @@ function EditorView({
           </button>
           {versionControlEnabled && (
             <button
+              type="button"
               className="dashboard-action-btn"
               onClick={() => setShowVersionHistory(true)}
               title="View Version History"
@@ -3052,6 +3080,7 @@ function EditorView({
             </button>
           )}
           <button
+            type="button"
             className="dashboard-action-btn primary"
             onClick={onDownload}
             title="Download Markdown"
@@ -3060,6 +3089,7 @@ function EditorView({
             <span>Download .md</span>
           </button>
           <button
+            type="button"
             className="dashboard-action-btn success"
             onClick={handleSave}
             disabled={isSaving}
@@ -3107,7 +3137,8 @@ function EditorView({
           className={`dashboard-editor-sidebar ${isResizing ? "resizing" : ""}`}
           style={{ width: `${sidebarWidth}px` }}
         >
-          <div
+          <button
+            type="button"
             className="dashboard-sidebar-resize-handle"
             onMouseDown={handleMouseDown}
             title="Drag to resize"
@@ -4237,18 +4268,21 @@ published: false
           <span>{contentType === "post" ? "Blog Post" : "Page"}</span>
           <div className="dashboard-editor-mode-toggles">
             <button
+              type="button"
               className={`dashboard-view-toggle ${editorMode === "markdown" ? "active" : ""}`}
               onClick={() => handleModeChange("markdown")}
             >
               Markdown
             </button>
             <button
+              type="button"
               className={`dashboard-view-toggle ${editorMode === "richtext" ? "active" : ""}`}
               onClick={() => handleModeChange("richtext")}
             >
               Rich Text
             </button>
             <button
+              type="button"
               className={`dashboard-view-toggle ${editorMode === "preview" ? "active" : ""}`}
               onClick={() => handleModeChange("preview")}
             >
@@ -4258,6 +4292,7 @@ published: false
         </div>
         <div className="dashboard-write-actions">
           <button
+            type="button"
             onClick={handleClear}
             className="dashboard-action-btn"
             title="Clear content"
@@ -4266,6 +4301,7 @@ published: false
             <span>Clear</span>
           </button>
           <button
+            type="button"
             onClick={handleCopy}
             className={`dashboard-action-btn primary ${copied ? "copied" : ""}`}
           >
@@ -4278,6 +4314,7 @@ published: false
           </button>
           {siteConfig.media?.enabled && !isDemo && (
             <button
+              type="button"
               onClick={() => setShowImageUpload(true)}
               className="dashboard-action-btn"
               title="Insert Image"
@@ -4287,6 +4324,7 @@ published: false
             </button>
           )}
           <button
+            type="button"
             onClick={handleDownloadMarkdown}
             className="dashboard-action-btn primary"
             title="Download Markdown"
@@ -4295,6 +4333,7 @@ published: false
             <span>Download .md</span>
           </button>
           <button
+            type="button"
             onClick={handleSaveToDb}
             disabled={isSaving}
             className="dashboard-action-btn success"
@@ -4308,6 +4347,7 @@ published: false
             <span>{isSaving ? "Saving..." : "Save to DB"}</span>
           </button>
           <button
+            type="button"
             onClick={toggleFocusMode}
             className={`dashboard-action-btn focus-toggle ${focusMode ? "active" : ""}`}
             title={focusMode ? "Exit focus mode (Esc)" : "Enter focus mode"}
@@ -4489,6 +4529,7 @@ published: false
                     <span className="write-field-example">{field.example}</span>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleCopyField(field.name, field.example)}
                     className={`write-field-copy ${copiedField === field.name ? "copied" : ""}`}
                     title={`Copy ${field.name}`}
@@ -4724,6 +4765,7 @@ function AIAgentSection() {
             <span className="ai-model-label">Model:</span>
             <div className="ai-model-dropdown-container">
               <button
+                type="button"
                 className="ai-model-dropdown-trigger"
                 onClick={() => setShowTextModelDropdown(!showTextModelDropdown)}
               >
@@ -4734,6 +4776,7 @@ function AIAgentSection() {
                 <div className="ai-model-dropdown">
                   {textModels.map((model) => (
                     <button
+                      type="button"
                       key={model.id}
                       className={`ai-model-option ${selectedTextModel === model.id ? "selected" : ""}`}
                       onClick={() => {
@@ -4766,6 +4809,7 @@ function AIAgentSection() {
             <span className="ai-model-label">Model:</span>
             <div className="ai-model-dropdown-container">
               <button
+                type="button"
                 className="ai-model-dropdown-trigger"
                 onClick={() =>
                   setShowImageModelDropdown(!showImageModelDropdown)
@@ -4802,6 +4846,7 @@ function AIAgentSection() {
             <div className="ai-aspect-ratio-options">
               {(["1:1", "16:9", "9:16", "4:3", "3:4"] as const).map((ratio) => (
                 <button
+                  type="button"
                   key={ratio}
                   className={`ai-aspect-ratio-option ${aspectRatio === ratio ? "selected" : ""}`}
                   onClick={() => setAspectRatio(ratio)}
@@ -4823,6 +4868,7 @@ function AIAgentSection() {
               {/* Image Actions */}
               <div className="ai-image-actions">
                 <button
+                  type="button"
                   className="ai-image-action-btn download"
                   onClick={handleDownloadImage}
                   title="Download image"
@@ -4831,6 +4877,7 @@ function AIAgentSection() {
                   <span>Download</span>
                 </button>
                 <button
+                  type="button"
                   className={`ai-image-action-btn ${copiedFormat === "md" ? "copied" : ""}`}
                   onClick={() => handleCopyCode("md")}
                   title="Copy as Markdown"
@@ -4843,6 +4890,7 @@ function AIAgentSection() {
                   <span>{copiedFormat === "md" ? "Copied" : "MD"}</span>
                 </button>
                 <button
+                  type="button"
                   className={`ai-image-action-btn ${copiedFormat === "html" ? "copied" : ""}`}
                   onClick={() => handleCopyCode("html")}
                   title="Copy as HTML"
@@ -4855,6 +4903,7 @@ function AIAgentSection() {
                   <span>{copiedFormat === "html" ? "Copied" : "HTML"}</span>
                 </button>
                 <button
+                  type="button"
                   className="ai-image-action-btn delete"
                   onClick={() => setShowDeleteConfirm(true)}
                   title="Delete image from database"
@@ -4870,6 +4919,7 @@ function AIAgentSection() {
                   <p>Delete this image from the database?</p>
                   <div className="ai-image-delete-actions">
                     <button
+                      type="button"
                       className="ai-image-confirm-btn cancel"
                       onClick={() => setShowDeleteConfirm(false)}
                       disabled={isDeletingImage}
@@ -4877,6 +4927,7 @@ function AIAgentSection() {
                       Cancel
                     </button>
                     <button
+                      type="button"
                       className="ai-image-confirm-btn confirm"
                       onClick={handleDeleteImage}
                       disabled={isDeletingImage}
@@ -4953,6 +5004,7 @@ function AIAgentSection() {
               disabled={isGeneratingImage}
             />
             <button
+              type="button"
               className="ai-image-generate-button"
               onClick={handleGenerateImage}
               disabled={!imagePrompt.trim() || isGeneratingImage}
@@ -5458,6 +5510,7 @@ Supports markdown:
         </div>
 
         <button
+          type="button"
           onClick={handleSendCustomNewsletter}
           disabled={
             !customSubject.trim() || !customContent.trim() || sendingNewsletter
@@ -5768,6 +5821,7 @@ function ImportURLSection({
           <span>Publish immediately</span>
         </label>
         <button
+          type="button"
           className="dashboard-import-btn"
           onClick={handleImport}
           disabled={isLoading || !url.trim()}
@@ -6036,6 +6090,7 @@ function IndexHtmlSection({
             <span>{copied ? "Copied" : "Copy HTML"}</span>
           </button>
           <button
+            type="button"
             className="dashboard-action-btn primary"
             onClick={handleDownload}
           >
@@ -6564,6 +6619,7 @@ export default siteConfig;
             <span>{copied ? "Copied" : "Copy Code"}</span>
           </button>
           <button
+            type="button"
             className="dashboard-action-btn primary"
             onClick={handleDownloadConfig}
           >
@@ -6579,6 +6635,7 @@ export default siteConfig;
           Don't forget to update <strong>index.html</strong> with matching
           metadata!
           <button
+            type="button"
             className="dashboard-link-button"
             onClick={onNavigateToIndexHtml}
           >
